@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=5">
   <link rel="stylesheet" href="../assets/css/cours.css?v=visuels-2">
+<style>#course-player::cue{color:white;background:rgba(23,40,57,.92);font-family:system-ui,sans-serif;font-size:clamp(9.5px,2.1vw,22px)}</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -351,38 +352,33 @@ PRESENCE;P01;Salle B;true;true</code></pre>
 </section>
       <section class="c-section" id="video" aria-labelledby="video-title">
         <h2 class="c-h2" id="video-title">Vidéo explicative</h2>
-        <video id="course-player" controls preload="none" playsinline poster="../assets/revisions/java/video-affiche.jpg?v=montage-3-java"
+        <h3 class="c-h3">Java · Du cours aux TD et TP · 11.ai</h3>
+        <video aria-label="Java · Du cours aux TD et TP · 11.ai" id="course-player" controls preload="none" playsinline poster="../assets/revisions/java/video-affiche.jpg?v=adina-java-1"
                style="display:block;width:100%;aspect-ratio:16/9;background:white;border-radius:14px">
-          <source src="../assets/revisions/java/cours-video.mp4?v=montage-3-java" type="video/mp4">
-          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/java/sous-titres.vtt?v=montage-3-java">
+          <source src="../assets/revisions/java/cours-video.mp4?v=adina-java-1" type="video/mp4">
+          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/java/sous-titres.vtt?v=adina-java-1">
           Ton navigateur ne peut pas lire cette vidéo.
         </video>
         <h3 class="c-h3">Chapitres</h3>
-        <details class="acc"><summary>Exemple d’ouverture · 0:00</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Afficher un triangle sans répéter les instructions</button></li>
+        <details class="acc"><summary>Cours · 0:00</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Deux variables, combien de capteurs ?</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="23.656">0:23 · Du fichier à la machine virtuelle</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="55.656">0:55 · À quel moment le résultat perd-il sa décimale ?</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="76.860">1:16 · Deux références vers le même objet</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="112.774">1:52 · Où se trouve la valeur ?</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="139.702">2:19 · Une position change, un identifiant reste</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="161.078">2:41 · Construire un capteur spécialisé</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="184.798">3:04 · Le même appel, deux comportements</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="221.013">3:41 · Du texte à la température</button></li>
 </ul></div></details>
-        <details class="acc"><summary>Cours · 0:15</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="15.625">0:15 · Du fichier Java au programme</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="38.958">0:38 · Types, références et chaînes</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="86.833">1:26 · Tableaux, listes et indices</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="130.000">2:10 · Conditions et boucles</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="177.542">2:57 · Classe, objet et encapsulation</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="199.167">3:19 · Héritage et constructeur</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="218.208">3:38 · Polymorphisme et contrat abstrait</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="244.208">4:04 · Déclencher, propager, traiter</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="269.667">4:29 · Fermer les fichiers même en cas d’erreur</button></li>
-</ul></div></details>
-        <details class="acc"><summary>Questions TD &amp; TP · 4:52</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="292.542">4:52 · TD1 · Afficher un triangle</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="313.708">5:13 · TD1 · Construire un segment</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="337.167">5:37 · TD1 · Figure et identifiant unique</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="384.292">6:24 · TP1 · Concevoir la messagerie</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="407.250">6:47 · TP1 · Recherche, pages et lecture</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="452.208">7:32 · TP2 · Faire évoluer SmartBuilding</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="497.875">8:17 · TP3 · Séparer les erreurs</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="521.708">8:41 · TP3 · Propager une exception du capteur</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="542.542">9:02 · TP3 · Charger malgré une ligne invalide</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="588.833">9:48 · SmartParking · Tester les deux tarifs</button></li>
+        <details class="acc"><summary>Questions TD &amp; TP · 4:12</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="252.476">4:12 · TD 1 · Construire le triangle</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="288.919">4:48 · TD 1 · Mesurer un segment</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="320.951">5:20 · TD 1 · Figures et identifiants</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="353.048">5:53 · TP 1 · Lire et retirer le bon message</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="381.435">6:21 · TP 1 · La deuxième page</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="409.855">6:49 · TP 3 · Charger malgré une ligne invalide</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="452.648">7:32 · SmartParking · Vérifier l’état après un refus</button></li>
 </ul></div></details>
       </section>
     </article>
