@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/main.css?v=5">
   <link rel="stylesheet" href="../assets/css/cours.css?v=visuels-2">
+<style>#course-player::cue{color:white;background:rgba(23,40,57,.92);font-family:system-ui,sans-serif;font-size:clamp(9.5px,2.1vw,22px)}</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -170,31 +171,26 @@
 </section>
       <section class="c-section" id="video" aria-labelledby="video-title">
         <h2 class="c-h2" id="video-title">Vidéo explicative</h2>
-        <video id="course-player" controls preload="none" playsinline poster="../assets/revisions/sae32-but2/video-affiche.jpg?v=montage-3"
+        <video id="course-player" controls preload="none" playsinline poster="../assets/revisions/sae32-but2/video-affiche.jpg?v=ariane-sae32-1"
                style="display:block;width:100%;aspect-ratio:16/9;background:white;border-radius:14px">
-          <source src="../assets/revisions/sae32-but2/cours-video.mp4?v=montage-3" type="video/mp4">
-          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/sae32-but2/sous-titres.vtt?v=montage-3">
+          <source src="../assets/revisions/sae32-but2/cours-video.mp4?v=ariane-sae32-1" type="video/mp4">
+          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/sae32-but2/sous-titres.vtt?v=ariane-sae32-1">
           Ton navigateur ne peut pas lire cette vidéo.
         </video>
         <h3 class="c-h3">Chapitres</h3>
-        <details class="acc"><summary>Exemple d’ouverture · 0:00</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Que doit afficher la supervision quand une mesure change ?</button></li>
+        <details class="acc"><summary>Cours · 0:00</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Le point d’accès répond, mais plus lentement</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="74.333">1:14 · Architecture cible de NetMonitor</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="127.292">2:07 · La prise d’écoute reste ouverte</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="184.667">3:04 · Un client lent ne doit pas retenir le suivant</button></li>
 </ul></div></details>
-        <details class="acc"><summary>Cours · 0:11</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="11.375">0:11 · Lire le projet NetMonitor par étapes</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="62.417">1:02 · Modéliser un équipement et ses relations</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="116.125">1:56 · Écrire un service testable</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="139.167">2:19 · Faire survivre les données au redémarrage</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="167.875">2:47 · JavaFX et séparation des responsabilités</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="193.000">3:13 · Échanger des messages par TCP</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="244.833">4:04 · Servir plusieurs clients sans bloquer l’accueil</button></li>
-</ul></div></details>
-        <details class="acc"><summary>Questions TD &amp; TP · 4:32</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="272.708">4:32 · Projet · Rédiger le cahier des charges</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="297.333">4:57 · Projet · Tester persistance et robustesse</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="349.208">5:49 · Projet · Vérifier deux profils</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="405.167">6:45 · Projet · Justifier les compteurs du tableau de bord</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="430.833">7:10 · Cours appliqué · Diagnostiquer deux clients</button></li>
+        <details class="acc"><summary>Volets de réalisation et mise en pratique · 3:49</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="229.292">3:49 · Volet 4 · Un cahier des charges testable</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="259.458">4:19 · Volet 5 · Relier les objets</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="317.250">5:17 · Volet 6 · Conserver les données</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="365.750">6:05 · Volet 7 · Deux profils, des droits différents</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="400.417">6:40 · Volet 8 · Recalculer les compteurs</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="437.375">7:17 · Application du poly · Deux clients à la fois</button></li>
 </ul></div></details>
       </section>
     </article>
