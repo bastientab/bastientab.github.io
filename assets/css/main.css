@@ -254,7 +254,7 @@ code { font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radi
 /* ---------- 9. Competences (orbite) ---------- */
 .skills { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 90px); align-items: start; }
 .skills-visual { position: sticky; top: calc(var(--header-h) + 40px); width: 100%; max-width: 460px; justify-self: center; }
-.orbit { width: 100%; height: auto; overflow: visible; }
+.orbit { display: block; width: 100%; height: auto; overflow: visible; }
 .orbit-ring { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 7; transform-origin: 200px 200px; animation: spin 80s linear infinite; }
 .orbit-core { fill: var(--bg-elev); stroke: var(--line); stroke-width: 1.5; }
 .orbit-spoke { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0; transition: opacity .45s var(--ease); }
@@ -265,7 +265,15 @@ code { font-family: var(--mono); font-size: .88em; padding: 1px 6px; border-radi
 .orbit-node.is-active text { fill: #fff; }
 .orbit-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
 .orbit-count { font-family: var(--mono); font-size: .82rem; color: var(--accent); }
-.orbit-label { font-weight: 700; font-size: clamp(.9rem, 1.5vw, 1.1rem); line-height: 1.2; max-width: 30%; margin-top: 4px; }
+.orbit-label {
+  font-weight: 700;
+  font-size: clamp(.9rem, 1.5vw, 1.1rem);
+  line-height: 1.2;
+  max-width: 35%;
+  margin-top: 4px;
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .skill-group { padding: 30px 0; border-top: 1px solid var(--line); transition: opacity .45s var(--ease); }
