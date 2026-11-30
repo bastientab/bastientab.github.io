@@ -379,67 +379,79 @@ compare le résultat par rapport aux
 00:06:38.340 --> 00:06:39.241 line:97%,end align:center
 droits attendus.
 
-00:06:40.517 --> 00:06:43.702 line:97%,end align:center
-Le volet huit demande des compteurs
-calculés depuis les données.
+00:06:40.517 --> 00:06:44.603 line:97%,end align:center
+Regarde le tableau de bord de NetMonitor
+avec trois équipements de test.
 
-00:06:44.606 --> 00:06:49.848 line:97%,end align:center
-Mets trois équipements dans la maquette :
-un UP, un WARNING et un DOWN.
+00:06:45.507 --> 00:06:48.168 line:97%,end align:center
+On a un UP, un WARNING et un DOWN.
 
-00:06:49.848 --> 00:06:53.921 line:97%,end align:center
-Le total doit afficher trois et chaque
-état, un.
+00:06:49.069 --> 00:06:53.168 line:97%,end align:center
+Fais une pause : si le point d’accès
+repasse de WARNING à UP, quels compteurs
 
-00:06:53.921 --> 00:06:59.284 line:97%,end align:center
-Change WARNING en UP. Tu dois obtenir
-deux UP, zéro WARNING, un DOWN et
+00:06:53.168 --> 00:06:58.773 line:97%,end align:center
+doivent bouger ? À droite du premier
+total, UP monte à deux et WARNING tombe à
 
-00:06:59.284 --> 00:07:00.426 line:97%,end align:center
-toujours trois équipements.
+00:06:59.674 --> 00:07:07.442 line:97%,end align:center
+zéro. DOWN reste à un. Le total reste à
+trois : on a changé un état, sans ajouter
 
-00:07:01.327 --> 00:07:05.225 line:97%,end align:center
-Dans le tableau des incidents, le nombre
-d’incidents ouverts dépend de leur état.
+00:07:07.442 --> 00:07:10.561 line:97%,end align:center
+d’équipement. Regarde maintenant le
+dernier compteur.
 
-00:07:06.125 --> 00:07:09.835 line:97%,end align:center
-Pour le graphique de gravité, regroupe
-les incidents par catégorie.
+00:07:10.561 --> 00:07:13.733 line:97%,end align:center
+L’incident de latence attend un
+technicien et celui du serveur est déjà
 
-00:07:10.735 --> 00:07:15.158 line:97%,end align:center
-Vérifie aussi que la recherche retrouve
-un équipement par son nom, son adresse IP
+00:07:13.733 --> 00:07:18.625 line:97%,end align:center
+pris en charge. NetMonitor les compte
+tous les deux parmi les incidents
 
-00:07:15.158 --> 00:07:16.219 line:97%,end align:center
-ou sa localisation.
+00:07:18.733 --> 00:07:21.125 line:97%,end align:center
+ouverts, car aucun n’est clôturé.
 
-00:07:17.475 --> 00:07:20.902 line:97%,end align:center
+00:07:21.125 --> 00:07:24.149 line:97%,end align:center
+Tu peux distinguer les deux lignes dans
+la liste et lire leur gravité dans le
+
+00:07:24.149 --> 00:07:29.002 line:97%,end align:center
+graphique. Pour tester la recherche,
+retrouve ensuite le même équipement par
+
+00:07:29.002 --> 00:07:31.676 line:97%,end align:center
+son nom, son adresse IP ou sa
+localisation.
+
+00:07:32.933 --> 00:07:36.361 line:97%,end align:center
 Ce dernier test applique le poly réseau à
 une maquette locale.
 
-00:07:21.807 --> 00:07:25.328 line:97%,end align:center
+00:07:37.265 --> 00:07:40.787 line:97%,end align:center
 Le client A ouvre une connexion mais
 retarde l’envoi de sa ligne.
 
-00:07:26.229 --> 00:07:30.315 line:97%,end align:center
+00:07:41.687 --> 00:07:45.773 line:97%,end align:center
 Le client B envoie une requête terminée
 et doit obtenir une réponse sans attendre
 
-00:07:30.315 --> 00:07:33.178 line:97%,end align:center
+00:07:45.773 --> 00:07:48.636 line:97%,end align:center
 A, si le serveur dispose d’une tâche
 disponible.
 
-00:07:34.078 --> 00:07:37.412 line:97%,end align:center
+00:07:49.537 --> 00:07:52.870 line:97%,end align:center
 Ensuite, A termine sa ligne et reçoit sa
 propre réponse.
 
-00:07:38.312 --> 00:07:42.008 line:97%,end align:center
+00:07:53.770 --> 00:07:57.467 line:97%,end align:center
 Vérifie aussi que la fenêtre peut
 continuer à recevoir des clics pendant
 
-00:07:42.008 --> 00:07:46.565 line:97%,end align:center
+00:07:57.467 --> 00:08:02.023 line:97%,end align:center
 l’attente. Ce sont les résultats attendus
 d’une architecture où les traitements
 
-00:07:46.565 --> 00:07:48.514 line:97%,end align:center
+00:08:02.023 --> 00:08:03.972 line:97%,end align:center
 réseau sont séparés de l’affichage.
