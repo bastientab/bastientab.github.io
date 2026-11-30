@@ -322,136 +322,180 @@ de l’équipement dans une mesure, au lieu
 de recopier toutes les informations de
 l’équipement dans chaque mesure.
 
-00:05:42.142 --> 00:05:45.502 line:97%,end align:center
-Pour prouver que la sauvegarde marche,
-crée deux équipements puis quitte
+00:05:42.142 --> 00:05:46.671 line:97%,end align:center
+Voici la sortie d’un test exécuté avec le
+code de sauvegarde de NetMonitor.
 
-00:05:45.502 --> 00:05:50.774 line:97%,end align:center
-complètement. Redémarre, relis le fichier
-et vérifie les deux identifiants et leurs
+00:05:47.576 --> 00:05:51.070 line:97%,end align:center
+On écrit deux équipements et on les relit
+dans un nouveau gestionnaire, vide au
 
-00:05:50.774 --> 00:05:55.613 line:97%,end align:center
-valeurs. Fais aussi l’essai sur une copie
-dont le contenu est illisible.
+00:05:51.070 --> 00:05:53.395 line:97%,end align:center
+départ. Il en retrouve deux.
 
-00:05:56.514 --> 00:05:59.336 line:97%,end align:center
-Le résultat attendu est une erreur
-explicite.
+00:05:53.395 --> 00:05:56.581 line:97%,end align:center
+Ensuite on rend le fichier principal
+illisible.
 
-00:06:00.237 --> 00:06:04.565 line:97%,end align:center
-Un parc vide après une erreur ne doit pas
-être présenté comme un chargement réussi.
+00:05:56.581 --> 00:06:02.011 line:97%,end align:center
+Fais une pause : que devrait faire
+NetMonitor si la copie de secours est
 
-00:06:05.850 --> 00:06:08.471 line:97%,end align:center
+00:06:02.011 --> 00:06:06.917 line:97%,end align:center
+encore bonne ? Regarde la troisième
+ligne.
+
+00:06:06.917 --> 00:06:11.258 line:97%,end align:center
+Deux équipements sont récupérés depuis le
+fichier point bak.
+
+00:06:11.446 --> 00:06:15.586 line:97%,end align:center
+Enfin, j’ai rendu les deux fichiers
+illisibles dans le dossier de test.
+
+00:06:15.586 --> 00:06:18.436 line:97%,end align:center
+La relecture renvoie une erreur.
+
+00:06:18.436 --> 00:06:22.024 line:97%,end align:center
+Dans l’application graphique, cela
+désactive la sauvegarde automatique pour
+
+00:06:22.024 --> 00:06:23.557 line:97%,end align:center
+protéger les fichiers existants.
+
+00:06:24.457 --> 00:06:28.194 line:97%,end align:center
+Un parc vide après une erreur ne veut pas
+dire que les données ont été correctement
+
+00:06:28.194 --> 00:06:28.866 line:97%,end align:center
+chargées.
+
+00:06:30.142 --> 00:06:32.763 line:97%,end align:center
 L’authentification vérifie qui se
 connecte.
 
-00:06:09.375 --> 00:06:12.346 line:97%,end align:center
+00:06:33.667 --> 00:06:36.637 line:97%,end align:center
 L’autorisation décide ce que cette
 personne peut faire.
 
-00:06:13.246 --> 00:06:17.211 line:97%,end align:center
+00:06:37.538 --> 00:06:41.503 line:97%,end align:center
 Dans la grille du sujet, l’administrateur
 peut ajouter des équipements, le
 
-00:06:17.211 --> 00:06:18.797 line:97%,end align:center
+00:06:41.503 --> 00:06:43.089 line:97%,end align:center
 technicien peut les consulter.
 
-00:06:19.698 --> 00:06:22.534 line:97%,end align:center
+00:06:43.989 --> 00:06:46.826 line:97%,end align:center
 Les deux peuvent prendre en charge ou
 clôturer un incident.
 
-00:06:23.434 --> 00:06:27.171 line:97%,end align:center
+00:06:47.726 --> 00:06:51.463 line:97%,end align:center
 Dans JavaFX, le clic déclenche un
 gestionnaire d’événement.
 
-00:06:28.072 --> 00:06:31.754 line:97%,end align:center
+00:06:52.363 --> 00:06:56.046 line:97%,end align:center
 Ce gestionnaire appelle une opération qui
 vérifie les droits et les données, puis
 
-00:06:31.754 --> 00:06:33.959 line:97%,end align:center
+00:06:56.046 --> 00:06:58.250 line:97%,end align:center
 l’écran s’actualise si l’action réussit.
 
-00:06:34.859 --> 00:06:38.340 line:97%,end align:center
+00:06:59.151 --> 00:07:02.632 line:97%,end align:center
 Teste un ajout avec les deux profils et
 compare le résultat par rapport aux
 
-00:06:38.340 --> 00:06:39.241 line:97%,end align:center
+00:07:02.632 --> 00:07:03.533 line:97%,end align:center
 droits attendus.
 
-00:06:40.517 --> 00:06:44.603 line:97%,end align:center
+00:07:04.808 --> 00:07:08.894 line:97%,end align:center
 Regarde le tableau de bord de NetMonitor
 avec trois équipements de test.
 
-00:06:45.507 --> 00:06:48.168 line:97%,end align:center
+00:07:09.799 --> 00:07:12.460 line:97%,end align:center
 On a un UP, un WARNING et un DOWN.
 
-00:06:49.069 --> 00:06:53.168 line:97%,end align:center
+00:07:13.360 --> 00:07:17.460 line:97%,end align:center
 Fais une pause : si le point d’accès
 repasse de WARNING à UP, quels compteurs
 
-00:06:53.168 --> 00:06:58.773 line:97%,end align:center
+00:07:17.460 --> 00:07:23.065 line:97%,end align:center
 doivent bouger ? À droite du premier
 total, UP monte à deux et WARNING tombe à
 
-00:06:59.674 --> 00:07:07.442 line:97%,end align:center
+00:07:23.965 --> 00:07:31.734 line:97%,end align:center
 zéro. DOWN reste à un. Le total reste à
 trois : on a changé un état, sans ajouter
 
-00:07:07.442 --> 00:07:10.561 line:97%,end align:center
+00:07:31.734 --> 00:07:34.852 line:97%,end align:center
 d’équipement. Regarde maintenant le
 dernier compteur.
 
-00:07:10.561 --> 00:07:13.733 line:97%,end align:center
+00:07:34.852 --> 00:07:38.024 line:97%,end align:center
 L’incident de latence attend un
 technicien et celui du serveur est déjà
 
-00:07:13.733 --> 00:07:18.625 line:97%,end align:center
+00:07:38.024 --> 00:07:42.917 line:97%,end align:center
 pris en charge. NetMonitor les compte
 tous les deux parmi les incidents
 
-00:07:18.733 --> 00:07:21.125 line:97%,end align:center
+00:07:43.024 --> 00:07:45.417 line:97%,end align:center
 ouverts, car aucun n’est clôturé.
 
-00:07:21.125 --> 00:07:24.149 line:97%,end align:center
+00:07:45.417 --> 00:07:48.441 line:97%,end align:center
 Tu peux distinguer les deux lignes dans
 la liste et lire leur gravité dans le
 
-00:07:24.149 --> 00:07:29.002 line:97%,end align:center
+00:07:48.441 --> 00:07:53.293 line:97%,end align:center
 graphique. Pour tester la recherche,
 retrouve ensuite le même équipement par
 
-00:07:29.002 --> 00:07:31.676 line:97%,end align:center
+00:07:53.293 --> 00:07:55.968 line:97%,end align:center
 son nom, son adresse IP ou sa
 localisation.
 
-00:07:32.933 --> 00:07:36.361 line:97%,end align:center
-Ce dernier test applique le poly réseau à
-une maquette locale.
+00:07:57.225 --> 00:08:00.746 line:97%,end align:center
+Voici la sortie d’une petite maquette
+Java exécutée pour le cours réseau.
 
-00:07:37.265 --> 00:07:40.787 line:97%,end align:center
-Le client A ouvre une connexion mais
-retarde l’envoi de sa ligne.
+00:08:00.746 --> 00:08:04.971 line:97%,end align:center
+Le client A envoie la lettre A, mais
+garde son saut de ligne.
 
-00:07:41.687 --> 00:07:45.773 line:97%,end align:center
-Le client B envoie une requête terminée
-et doit obtenir une réponse sans attendre
+00:08:04.971 --> 00:08:08.291 line:97%,end align:center
+Le client B envoie B avec un saut de
+ligne.
 
-00:07:45.773 --> 00:07:48.636 line:97%,end align:center
-A, si le serveur dispose d’une tâche
-disponible.
+00:08:08.291 --> 00:08:12.256 line:97%,end align:center
+À gauche, le serveur traite un seul
+client à la fois.
 
-00:07:49.537 --> 00:07:52.870 line:97%,end align:center
-Ensuite, A termine sa ligne et reçoit sa
-propre réponse.
+00:08:12.256 --> 00:08:17.256 line:97%,end align:center
+Fais une pause : lequel de ces deux
+clients peut recevoir sa réponse avant la
 
-00:07:53.770 --> 00:07:57.467 line:97%,end align:center
-Vérifie aussi que la fenêtre peut
-continuer à recevoir des clics pendant
+00:08:17.256 --> 00:08:20.051 line:97%,end align:center
+fin de la ligne de A ? Dans cette
+version, aucun.
 
-00:07:57.467 --> 00:08:02.023 line:97%,end align:center
-l’attente. Ce sont les résultats attendus
-d’une architecture où les traitements
+00:08:20.051 --> 00:08:24.688 line:97%,end align:center
+Le serveur attend la fin de la lecture de
+A avant de traiter B.
 
-00:08:02.023 --> 00:08:03.972 line:97%,end align:center
-réseau sont séparés de l’affichage.
+00:08:24.688 --> 00:08:28.277 line:97%,end align:center
+À droite, on garde le même test avec deux
+tâches.
+
+00:08:28.277 --> 00:08:33.774 line:97%,end align:center
+Maintenant B reçoit « OK B » alors que A
+n’a toujours pas terminé sa ligne.
+
+00:08:33.774 --> 00:08:38.869 line:97%,end align:center
+Quand A envoie enfin son saut de ligne,
+il reçoit « OK A ».
+
+00:08:40.105 --> 00:08:44.366 line:97%,end align:center
+Même entrée, résultat différent : c’est
+la séparation des tâches qui permet à B
+
+00:08:44.366 --> 00:08:45.240 line:97%,end align:center
+de continuer.
