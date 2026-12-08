@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SAÉ 3.02 — Applications communicantes — BUT2 R&amp;T</title>
-  <meta name="description" content="NetMonitor, supervision réseau, JavaFX et programmation client-serveur.">
+  <meta name="description" content="Construire une application avec Java et JavaFX, du modèle et du service à la fenêtre et aux interactions.">
   <meta name="author" content="Bastien TABORDET">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f5f5f7">
@@ -73,7 +73,7 @@
       <p class="c-toc-title">Sommaire</p>
       <ol>
         <li><a href="#documents">Télécharger le cours</a></li>
-        <li><a href="#cours">Cours expliqué</a></li> <li><a href="#exemple-guide">Exemple guidé</a></li>
+        <li><a href="#sae32-java">Java</a></li> <li><a href="#sae32-javafx">JavaFX</a></li> <li><a href="#exemple-guide">Exercice guidé</a></li>
         <li><a href="#sigles">Sigles et acronymes</a></li>
         <li><a href="#couverture">Du cours aux TD et TP</a></li>
         <li><a href="#corriges">Questions TD &amp; TP</a></li>
@@ -85,45 +85,190 @@
         <a class="btn btn-primary" href="../assets/revisions/sae32-but2/documents.zip" download>Télécharger le cours</a>
       </section>
       <section class="c-section" id="cours" aria-labelledby="cours-title">
-  <h2 class="c-h2" id="cours-title">Comprendre le projet NetMonitor</h2>
+  <h2 class="c-h2" id="cours-title">Construire une application avec Java et JavaFX</h2>
+  <p>Tu vas partir de deux fichiers vides et arriver à un petit registre d’équipements. Tu pourras lister les équipements, en ajouter, rechercher un nom et vérifier qu’un doublon est refusé. Ce parcours se fait en deux temps. D’abord, les règles tournent dans le terminal. Ensuite, tu les pilotes depuis une fenêtre.</p>
   <div class="c-block">
-    <h3>1. Partir d’une application locale, puis la faire communiquer</h3>
-    <p>NetMonitor doit enregistrer le parc, suivre son état et aider les techniciens à traiter les incidents. Les premiers chapitres posent le modèle et la persistance locale. Le cours JavaFX et TCP prépare une architecture où plusieurs clients peuvent consulter ou modifier un même parc via le serveur.</p>
-    <figure><img src="../assets/revisions/sae32-but2/schemas/netmonitor.png" alt="Architecture locale avec services et JSON, puis architecture client-serveur avec JavaFX et TCP" loading="lazy"><figcaption>Les règles métier restent utiles quand l’interface locale devient un client réseau.</figcaption></figure>
-    <p>La supervision observe un équipement depuis un point de mesure. Un état <code>DOWN</code> peut refléter une panne, un chemin inaccessible ou une mesure manquante selon la règle retenue. Définis la règle avant d’interpréter un tableau de bord. Le premier modèle peut partir de mesures simulées. Indique explicitement quelles données sont simulées et comment elles sont collectées ensuite.</p>
+    <h3 id="sae32-java">Partie 1 · Java</h3>
+    <h4>1. Choisir les données et leur identité</h4>
+    <p>Un équipement a un <strong>identifiant</strong>, un nom et un état. L’identifiant désigne l’objet même si son nom change. Un <code>record</code> est une déclaration courte de classe qui expose ses valeurs via des méthodes telles que <code>nom()</code>. Dans cet exemple, pour changer l’état, crée un nouvel objet avec le même identifiant et remplace l’ancien.</p>
+    <p>Un <code>enum</code> définit une liste fermée de valeurs. Ici, <code>UP</code> et <code>DOWN</code> donnent deux états possibles. Une <code>Map&lt;Integer, Equipement&gt;</code> associe une clé à une valeur. La clé <code>1</code> te permet donc de retrouver l’équipement 1 directement. La <code>LinkedHashMap</code> conserve aussi l’ordre d’insertion à l’affichage.</p>
+    <h4>2. Écrire les règles dans un service</h4>
+    <p>Le service <code>Registre</code> reçoit des appels tels que <code>ajouter("AP-01")</code>. Il nettoie la saisie, refuse un nom vide ou un doublon et n’ajoute l’objet qu’après ces vérifications. Une <strong>exception</strong> signale qu’une opération n’a pas pu aboutir. Ici, on choisit <code>IllegalArgumentException</code> pour donner une raison à la personne qui a saisi le nom.</p>
+    <p>La recherche parcourt les valeurs et garde celles dont le nom contient le filtre. Elle renvoie une sélection. Le total, lui, vient toujours du registre complet. Avant de passer à JavaFX, teste un nom répété en changeant les majuscules et en ajoutant des espaces. Tu dois retrouver les deux objets de départ après le refus.</p>
+    <details class="acc"><summary>Fichier complet Registre.java et essai dans le terminal</summary><div class="acc-body">
+      <pre class="c-code"><code>import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+enum Etat { UP, DOWN }
+
+record Equipement(int id, String nom, Etat etat) {
+    Equipement avecEtat(Etat nouvelEtat) {
+        return new Equipement(id, nom, nouvelEtat);
+    }
+}
+
+public final class Registre {
+    private final Map&lt;Integer, Equipement&gt; parId = new LinkedHashMap&lt;&gt;();
+    private int prochainId = 1;
+
+    public Equipement ajouter(String saisie) {
+        String nom = saisie.strip();
+        if (nom.isEmpty()) {
+            throw new IllegalArgumentException("Le nom est obligatoire.");
+        }
+        if (parId.values().stream().anyMatch(e -&gt; e.nom().equalsIgnoreCase(nom))) {
+            throw new IllegalArgumentException("Ce nom est déjà utilisé.");
+        }
+        var equipement = new Equipement(prochainId++, nom, Etat.UP);
+        parId.put(equipement.id(), equipement);
+        return equipement;
+    }
+
+    public void changerEtat(int id, Etat etat) {
+        var equipement = parId.get(id);
+        if (equipement == null) {
+            throw new IllegalArgumentException("Équipement inconnu.");
+        }
+        parId.put(id, equipement.avecEtat(etat));
+    }
+
+    public List&lt;Equipement&gt; chercher(String filtre) {
+        String terme = filtre.strip().toLowerCase(Locale.ROOT);
+        return parId.values().stream()
+                .filter(e -&gt; e.nom().toLowerCase(Locale.ROOT).contains(terme))
+                .toList();
+    }
+
+    public int total() {
+        return parId.size();
+    }
+
+    public static void main(String[] args) {
+        var registre = new Registre();
+        var pointAcces = registre.ajouter("AP-01");
+        registre.ajouter("SW-01");
+        registre.changerEtat(pointAcces.id(), Etat.DOWN);
+        System.out.println(registre.chercher(""));
+        System.out.println("Filtre SW : " + registre.chercher("SW"));
+        try {
+            registre.ajouter(" ap-01 ");
+        } catch (IllegalArgumentException erreur) {
+            System.out.println(erreur.getMessage());
+        }
+        System.out.println("Total : " + registre.total());
+    }
+}</code></pre>
+      <pre class="c-code"><code>javac -encoding UTF-8 Registre.java
+java Registre</code></pre>
+      <p>Résultat attendu après le changement d’état et le filtre.</p>
+      <pre class="c-code"><code>[Equipement[id=1, nom=AP-01, etat=DOWN], Equipement[id=2, nom=SW-01, etat=UP]]
+Filtre SW : [Equipement[id=2, nom=SW-01, etat=UP]]
+Ce nom est déjà utilisé.
+Total : 2</code></pre>
+    </div></details>
+    <h4>3. Préparer la persistance</h4>
+    <p>La <strong>persistance</strong> permet de retrouver des données après l’arrêt. Pour l’ajouter, écris les identifiants, les noms et les états dans un fichier JSON (JavaScript Object Notation, un format de texte structuré). Garde cette lecture et cette écriture dans une classe à part. Le service reste responsable des règles du registre.</p>
+    <p>Enregistre après un ajout, ferme puis reconstruis le registre en relisant le fichier. Conserve les identifiants chargés et reprends le compteur à <code>maxId + 1</code>. Teste ensuite un fichier absent et un fichier présent mais illisible. Le premier peut initialiser un parc vide. Le second doit signaler une erreur et garder la copie existante.</p>
   </div>
   <div class="c-block">
-    <h3>2. Organiser les classes et leurs relations</h3>
-    <p>Un <code>NetworkDevice</code> représente un appareil identifié de manière stable. Un <code>Measurement</code> associe une valeur horodatée et une unité à un équipement. Un <code>Event</code> décrit un changement observé. Un <code>Incident</code> est un problème que quelqu’un peut prendre en charge. Un <code>User</code> porte un rôle et peut recevoir une affectation selon les règles du projet.</p>
-    <p>Le diagramme demandé peut montrer un équipement relié à plusieurs mesures ou incidents, chacun renvoyant à cet équipement. Distingue état de l’appareil et état de l’incident. Une machine peut redevenir joignable alors que le technicien termine encore le diagnostic de son incident.</p>
-    <figure><img src="../assets/revisions/sae32-but2/schemas/incident.png" alt="Une mesure ou un événement déclenche une règle métier qui peut ouvrir un incident suivi par un technicien" loading="lazy"><figcaption>Le suivi d’un incident commence après l’interprétation d’un événement selon une règle.</figcaption></figure>
+    <h3 id="sae32-javafx">Partie 2 · JavaFX</h3>
+    <h4>4. Afficher la fenêtre et les données de départ</h4>
+    <p>JavaFX est la bibliothèque qui fournit les composants graphiques. Un <code>Stage</code> représente la fenêtre, une <code>Scene</code> contient l’arbre de composants et une <code>VBox</code> les range verticalement. Commence par afficher le filtre, la table et le formulaire. Laisse la table présenter les deux équipements créés par le service.</p>
+    <p>Une <code>TableView</code> affiche un objet par ligne. La fabrique de valeur d’une colonne indique quel champ lire pour cette ligne. Une <code>ObservableList</code> est une liste qui signale ses changements à ses abonnés. Ici, <code>lignes.setAll(...)</code> remplace les lignes affichées et la table se rafraîchit.</p>
+    <h4>5. Brancher les événements puis contrôler les résultats</h4>
+    <p>Un <strong>événement</strong> correspond à une action, comme un clic. Le code associé au bouton lit le champ, appelle le service, puis rafraîchit la vue si l’ajout réussit. Le filtre utilise un <strong>écouteur</strong> qui se déclenche quand le texte change. Les deux appellent la même opération <code>rafraichir</code>.</p>
+    <p>Teste en trois temps. Tape <code>SW</code> et vérifie que l’écran indique <strong>1 affiché sur 2</strong>. Efface le filtre, ajoute <code>SRV-01</code> et retrouve les trois appareils. Essaie <code> srv-01 </code>. Le message d’erreur apparaît et le total reste à trois.</p>
+    <details class="acc"><summary>Fichier complet RegistreApp.java et lancement</summary><div class="acc-body">
+      <p>Enregistre-le dans le même dossier que <code>Registre.java</code>. Utilise un JDK et un SDK JavaFX compatibles, par exemple JDK 17 et JavaFX 17. Dans PowerShell, remplace le chemin ci-dessous par celui du dossier <code>lib</code> du SDK.</p>
+      <pre class="c-code"><code>$fx = 'C:cheminersjavafx-sdklib'
+javac -encoding UTF-8 --module-path $fx --add-modules javafx.controls Registre.java RegistreApp.java
+java --module-path $fx --add-modules javafx.controls RegistreApp</code></pre>
+      <pre class="c-code"><code>import javafx.application.Application;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public final class RegistreApp extends Application {
+    private final Registre registre = new Registre();
+    private final ObservableList&lt;Equipement&gt; lignes = FXCollections.observableArrayList();
+
+    @Override
+    public void start(Stage fenetre) {
+        registre.ajouter("AP-01");
+        registre.ajouter("SW-01");
+
+        var filtre = new TextField();
+        filtre.setPromptText("Rechercher par nom");
+        var nom = new TextField();
+        nom.setPromptText("Nom de l’équipement");
+        var resultat = new Label();
+        var message = new Label();
+        var table = new TableView&lt;&gt;(lignes);
+        var nomColonne = new TableColumn&lt;Equipement, String&gt;("Nom");
+        nomColonne.setCellValueFactory(c -&gt; new ReadOnlyStringWrapper(c.getValue().nom()));
+        nomColonne.setPrefWidth(240);
+        var etatColonne = new TableColumn&lt;Equipement, String&gt;("État");
+        etatColonne.setCellValueFactory(c -&gt; new ReadOnlyStringWrapper(c.getValue().etat().name()));
+        etatColonne.setPrefWidth(160);
+        table.getColumns().add(nomColonne);
+        table.getColumns().add(etatColonne);
+        table.setPrefHeight(180);
+
+        Runnable rafraichir = () -&gt; {
+            lignes.setAll(registre.chercher(filtre.getText()));
+            resultat.setText(lignes.size() + " affiché(s) / " + registre.total() + " au total");
+        };
+        filtre.textProperty().addListener((propriete, ancien, nouveau) -&gt; rafraichir.run());
+
+        var ajouter = new Button("Ajouter");
+        ajouter.setOnAction(evenement -&gt; {
+            try {
+                registre.ajouter(nom.getText());
+                nom.clear();
+                message.setText("");
+                rafraichir.run();
+            } catch (IllegalArgumentException erreur) {
+                message.setText(erreur.getMessage());
+            }
+        });
+
+        var contenu = new VBox(12, filtre, table, resultat, new HBox(8, nom, ajouter), message);
+        contenu.setPadding(new Insets(16));
+        rafraichir.run();
+        fenetre.setTitle("Registre d’équipements");
+        fenetre.setScene(new Scene(contenu, 460, 360));
+        fenetre.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}</code></pre>
+    </div></details>
+    <h4>6. Garder l’interface réactive quand l’appel devient distant</h4>
+    <p>Le <strong>fil graphique</strong> traite les clics et dessine la fenêtre. Une lecture réseau peut attendre plusieurs secondes. Une <code>Task</code> JavaFX permet d’effectuer l’attente dans un fil d’arrière-plan, puis <code>setOnSucceeded</code> et <code>setOnFailed</code> traitent la fin sur le fil graphique. Si tu utilises directement un autre fil, <code>Platform.runLater</code> peut y planifier la mise à jour.</p>
+    <p>Avant d’ajouter le réseau, simule une réponse lente dans <code>Task.call()</code>. Vérifie que le filtre et la fenêtre réagissent pendant l’attente. Utilise ensuite TCP (Transmission Control Protocol, un flux d’octets ordonné) sur une maquette locale. Le serveur écoute dans <code>ServerSocket.accept()</code>. L’échange se fait sur la <code>Socket</code> renvoyée par <code>accept()</code>. Si le protocole de ton exercice lit avec <code>readLine()</code>, envoie une fin de ligne et vide le tampon d’écriture pour éviter une attente indéfinie.</p>
   </div>
-  <div class="c-block">
-    <h3>3. Séparer les règles du stockage</h3>
-    <p>Un <strong>service métier</strong> valide un ajout, cherche les doublons et contrôle les changements d’état. Il peut être appelé par la fenêtre ou, plus tard, par le serveur. Une couche de stockage enregistre ensuite le résultat. Avec JSON, conserve les identifiants pour relier les mesures, les incidents et les équipements au rechargement. Avec JDBC, on change la manière de stocker et d’interroger les données.</p>
-    <p>Fichier absent au premier lancement et fichier existant invalide sont deux cas différents. Pour le premier, on peut démarrer avec un état vide. Pour le second, signale l’erreur en conservant l’ancienne copie. Vérifie qu’un redémarrage retrouve tant les valeurs que leurs relations.</p>
+  <div class="c-block" id="exemple-guide">
+    <h3>Exercice guidé · Passer l’équipement sélectionné hors ligne</h3>
+    <p>Ajoute un bouton « Mettre hors ligne ». Fais d’abord l’essai sur un seul équipement. Vérifie que son nom, son identifiant et le total ne changent pas. Puis essaie le bouton sans sélectionner de ligne.</p>
+    <details class="acc"><summary>Indices, puis démarche</summary><div class="acc-body">
+      <ol>
+        <li>Récupère l’objet via <code>table.getSelectionModel().getSelectedItem()</code>. Sans sélection, la valeur est <code>null</code>. Affiche un message ou désactive le bouton dans ce cas.</li>
+        <li>Appelle <code>registre.changerEtat(selection.id(), Etat.DOWN)</code> en passant l’identifiant. Le service remplace l’objet associé à cette clé.</li>
+        <li>Appelle <code>rafraichir.run()</code>. L’ancienne ligne est remplacée par la version à jour, et le total reste le même. Vérifie aussi qu’un filtre actif continue à s’appliquer.</li>
+      </ol>
+    </div></details>
+    <p>Une fois l’exercice testé, tu peux appliquer la même structure à un gestionnaire de réservations, de tâches ou de matériel.</p>
   </div>
-  <div class="c-block">
-    <h3>4. Authentifier, autoriser et afficher</h3>
-    <p>L’authentification dit qui est connecté. L’autorisation contrôle les actions de cet utilisateur. Une vue JavaFX peut masquer les actions interdites. Le service qui exécute l’action vérifie aussi le rôle, surtout si un client réseau peut appeler la même opération. La matrice du sujet est un exemple à compléter pour les états d’incident et les droits de clôture.</p>
-    <p>Le tableau de bord calcule à partir des objets le total d’appareils, les états <code>UP</code>, <code>WARNING</code> et <code>DOWN</code>, ainsi que les incidents ouverts. Une table et un graphique doivent se mettre à jour à partir de la même donnée. Vérifie le cas d’un parc vide et celui d’un appareil qui change d’état.</p>
-  </div>
-  <div class="c-block">
-    <h3>5. Lire et écrire sur une socket</h3>
-    <p>Le serveur ouvre un <code>ServerSocket</code> et attend dans <code>accept()</code>. Le client ouvre une <code>Socket</code> vers l’adresse et le port. Après acceptation, chacun possède une extrémité capable de lire et d’écrire. TCP transmet un flux d’octets ordonné. Si l’exemple du cours choisit une ligne par requête, le client doit envoyer la fin de ligne et vider le tampon pour que <code>readLine()</code> puisse terminer.</p>
-    <p>Définis qui parle en premier, à quoi ressemble une commande et comment le serveur répond à une commande inconnue. Par exemple, <code>LIST</code> et <code>OK</code> sont une convention possible à définir dans le projet. Ne pars pas du principe que l’API TCP impose une forme de message.</p>
-  </div>
-  <div class="c-block">
-    <h3>6. Gérer plusieurs clients sans bloquer la fenêtre</h3>
-    <p>Si le premier client bloque en lecture et si la boucle d’accueil le traite elle-même, le deuxième ne peut pas être pris en charge. Le cours propose une <strong>tâche par connexion</strong>, par exemple déléguée à un <code>ExecutorService</code>. La boucle d’accueil revient aussitôt attendre une autre socket. Quand deux tâches modifient le même état, protège les opérations combinées comme « vérifier puis ajouter ».</p>
-    <p>JavaFX a son propre fil d’exécution pour l’interface. Fais les lectures réseau en arrière-plan et applique ensuite le résultat sur le fil JavaFX avec <code>Platform.runLater</code>. Contrôle aussi les erreurs et fin de connexion, pour que la fermeture d’un client ne ferme pas le serveur. <a href="https://openjfx.io/javadoc/24/javafx.graphics/javafx/application/Platform.html#runLater(java.lang.Runnable)">Documentation de Platform.runLater</a></p>
-  </div>
-<div class="c-block" id="exemple-guide">
-  <h3>Comment prouver que le parc a effectivement été sauvegardé ?</h3>
-  <p>Exemple de recette : crée deux équipements distincts, sauvegarde le parc puis ferme complètement l’application. Rouvre-la, charge le fichier et retrouve les deux identifiants avec leurs propriétés. Le redémarrage élimine la possibilité de relire simplement les objets restés en mémoire.</p>
-  <p>Modifie ensuite un seul équipement et recommence. L’autre doit garder sa valeur. Ce second essai détecte une sauvegarde qui écraserait tout le parc avec le dernier objet traité.</p>
-  <p><a href="#application-guidee">Sujet ch. 6 · Sauvegarder et relire le parc</a></p>
-</div>
 </section>
       <section class="c-section" id="sigles" aria-labelledby="sigles-title">
         <h2 class="c-h2" id="sigles-title">Sigles et acronymes</h2>
@@ -171,26 +316,24 @@
 </section>
       <section class="c-section" id="video" aria-labelledby="video-title">
         <h2 class="c-h2" id="video-title">Vidéo explicative</h2>
-        <video id="course-player" controls preload="none" playsinline poster="../assets/revisions/sae32-but2/video-affiche.jpg?v=audit-2026-11-sae32"
+        <video id="course-player" controls preload="none" playsinline poster="../assets/revisions/sae32-but2/video-affiche.jpg?v=java-javafx-1"
                style="display:block;width:100%;aspect-ratio:16/9;background:white;border-radius:14px">
-          <source src="../assets/revisions/sae32-but2/cours-video.mp4?v=audit-2026-11-sae32" type="video/mp4">
-          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/sae32-but2/sous-titres.vtt?v=audit-2026-11-sae32">
+          <source src="../assets/revisions/sae32-but2/cours-video.mp4?v=java-javafx-1" type="video/mp4">
+          <track kind="captions" srclang="fr" label="Français" src="../assets/revisions/sae32-but2/sous-titres.vtt?v=java-javafx-1">
           Ton navigateur ne peut pas lire cette vidéo.
         </video>
         <h3 class="c-h3">Chapitres</h3>
-        <details class="acc"><summary>Cours · 0:00</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Le point d’accès répond, mais plus lentement</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="74.333">1:14 · Architecture cible de NetMonitor</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="127.292">2:07 · La prise d’écoute reste ouverte</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="184.667">3:04 · Un client lent ne doit pas retenir le suivant</button></li>
+        <details class="acc"><summary>Partie 1 · Java · 0:00</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="0.000">0:00 · Java · Tester le registre avant la fenêtre</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="27.792">0:27 · Java · Modéliser, identifier, modifier</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="58.542">0:58 · Java · Valider et filtrer dans le service</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="89.083">1:29 · Java · Vérifier la relecture</button></li>
 </ul></div></details>
-        <details class="acc"><summary>Volets de réalisation et mise en pratique · 3:49</summary><div class="acc-body"><ul>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="229.292">3:49 · Volet 4 · Un cahier des charges testable</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="259.458">4:19 · Volet 5 · Relier les objets</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="317.250">5:17 · Volet 6 · Conserver les données</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="390.042">6:30 · Volet 7 · Deux profils, des droits différents</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="424.708">7:04 · Volet 8 · Recalculer les compteurs</button></li>
-<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="477.125">7:57 · Application du poly · Deux clients à la fois</button></li>
+        <details class="acc"><summary>Partie 2 · JavaFX · 1:57</summary><div class="acc-body"><ul>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="117.708">1:57 · JavaFX · Assembler la fenêtre</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="144.958">2:24 · JavaFX · Filtrer une TableView</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="177.875">2:57 · JavaFX · Brancher Ajouter</button></li>
+<li><button class="btn btn-ghost btn-sm" type="button" data-course-time="211.542">3:31 · JavaFX · Attendre une réponse sans bloquer</button></li>
 </ul></div></details>
       </section>
     </article>

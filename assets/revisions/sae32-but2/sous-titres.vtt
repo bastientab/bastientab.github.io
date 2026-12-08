@@ -1,501 +1,245 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:03.622 line:97%,end align:center
-Imagine que le tableau de bord te signale
-un point d’accès en orange.
+00:00:00.100 --> 00:00:02.009 line:97%,end align:center
+On va construire un petit registre.
 
-00:00:04.526 --> 00:00:08.383 line:97%,end align:center
-À quatorze heures trente, il répond
-encore, mais son délai de réponse dépasse
+00:00:02.913 --> 00:00:06.246 line:97%,end align:center
+Il doit afficher des équipements, en
+ajouter et retrouver ceux qui
 
-00:00:08.383 --> 00:00:13.074 line:97%,end align:center
-le seuil choisi. La latence, c’est le
-temps que tu mesures pour obtenir une
+00:00:06.246 --> 00:00:07.671 line:97%,end align:center
+correspondent à une recherche.
 
-00:00:13.074 --> 00:00:17.926 line:97%,end align:center
-réponse. Un équipement peut donc être
-joignable tout en montrant un signe de
+00:00:08.572 --> 00:00:11.313 line:97%,end align:center
+Notre premier test se fait dans un
+terminal.
 
-00:00:17.926 --> 00:00:18.706 line:97%,end align:center
-dégradation.
+00:00:12.214 --> 00:00:15.991 line:97%,end align:center
+Si les règles fonctionnent à cet endroit,
+on pourra brancher une fenêtre dessus
 
-00:00:19.975 --> 00:00:23.550 line:97%,end align:center
-Une mesure est une valeur prise à un
-instant, par exemple quatre-vingt-dix
+00:00:15.991 --> 00:00:17.483 line:97%,end align:center
+sans avoir à les réécrire.
 
-00:00:23.550 --> 00:00:28.433 line:97%,end align:center
-millisecondes de latence. Un événement
-enregistre un fait, par exemple la
+00:00:18.383 --> 00:00:21.071 line:97%,end align:center
+Commence avec un point d’accès et un
+commutateur.
 
-00:00:28.433 --> 00:00:29.844 line:97%,end align:center
-réception de cette mesure.
+00:00:21.972 --> 00:00:25.117 line:97%,end align:center
+Demande-toi pour chacun quelles valeurs
+décrivent l’objet et lesquelles
 
-00:00:30.745 --> 00:00:34.253 line:97%,end align:center
-Une alerte signale que la valeur devient
-anormale selon une règle.
+00:00:25.117 --> 00:00:26.609 line:97%,end align:center
+permettent de l’identifier.
 
-00:00:35.154 --> 00:00:36.820 line:97%,end align:center
-Un incident ouvre un suivi.
+00:00:27.892 --> 00:00:31.642 line:97%,end align:center
+Un record décrit un petit ensemble de
+valeurs qui voyagent ensemble.
 
-00:00:37.721 --> 00:00:40.852 line:97%,end align:center
-On lui associe un équipement, une gravité
-et un état.
+00:00:32.546 --> 00:00:35.395 line:97%,end align:center
+Ici, un identifiant, un nom et un état.
 
-00:00:41.753 --> 00:00:44.602 line:97%,end align:center
-Le technicien le prend en charge, puis le
-clôture.
+00:00:36.296 --> 00:00:39.347 line:97%,end align:center
+L’identifiant reste le même si
+l’équipement change de nom.
 
-00:00:45.850 --> 00:00:48.982 line:97%,end align:center
-Sur le tableau, fais apparaître trois
-états de l’équipement.
+00:00:40.248 --> 00:00:44.495 line:97%,end align:center
+On utilise une énumération, avec les
+états UP et DOWN, pour limiter les
 
-00:00:49.886 --> 00:00:52.319 line:97%,end align:center
-UP signifie fonctionnement normal.
+00:00:44.495 --> 00:00:49.119 line:97%,end align:center
+valeurs permises. Ensuite, une map
+associe chaque identifiant à son
 
-00:00:53.219 --> 00:00:56.956 line:97%,end align:center
-WARNING indique une anomalie alors que
-l’équipement est encore considéré comme
+00:00:49.119 --> 00:00:53.460 line:97%,end align:center
+équipement. Pour changer l’état de
+l’appareil un, je remplace la valeur
 
-00:00:56.956 --> 00:01:02.104 line:97%,end align:center
-disponible. DOWN indique qu’il est
-considéré comme indisponible, par exemple
+00:00:53.460 --> 00:00:57.385 line:97%,end align:center
+associée à la clé un. Le nombre
+d’appareils ne change pas.
 
-00:01:02.104 --> 00:01:03.730 line:97%,end align:center
-après une durée sans nouvelles.
+00:00:58.642 --> 00:01:01.142 line:97%,end align:center
+L’opération d’ajout appartient au
+service.
 
-00:01:04.631 --> 00:01:08.085 line:97%,end align:center
-La gravité et l’état de traitement d’un
-incident sont deux informations
+00:01:02.046 --> 00:01:05.742 line:97%,end align:center
+C’est le service qui retire les espaces
+autour du nom, refuse un nom vide et
 
-00:01:08.085 --> 00:01:13.192 line:97%,end align:center
-différentes. Un incident critique peut
-être ouvert, en cours ou clôturé.
+00:01:05.742 --> 00:01:10.057 line:97%,end align:center
+contrôle les doublons. On met cette règle
+à un seul endroit parce que l’ajout peut
 
-00:01:14.433 --> 00:01:17.001 line:97%,end align:center
-Le volet trois fixe la direction du
-projet.
+00:01:10.057 --> 00:01:12.516 line:97%,end align:center
+venir d’un clic, du terminal ou du
+réseau.
 
-00:01:17.905 --> 00:01:21.171 line:97%,end align:center
-Un agent représente un équipement et peut
-simuler ses mesures.
+00:01:13.417 --> 00:01:15.514 line:97%,end align:center
+Rejoue l’ajout avec un nom déjà pris.
 
-00:01:22.071 --> 00:01:25.674 line:97%,end align:center
-Le serveur reçoit les données, applique
-les règles de supervision et les
+00:01:16.414 --> 00:01:20.043 line:97%,end align:center
+Tu dois obtenir un message et constater
+que la liste n’a pas grandi.
 
-00:01:25.674 --> 00:01:31.023 line:97%,end align:center
-conserve. L’application JavaFX est le
-client utilisé par la personne qui
+00:01:20.944 --> 00:01:24.371 line:97%,end align:center
+Pour la recherche, filtre la liste à
+partir de la chaîne saisie.
 
-00:01:31.023 --> 00:01:36.265 line:97%,end align:center
-consulte ces résultats. JavaFX est la
-bibliothèque qui construit les fenêtres,
+00:01:25.272 --> 00:01:27.920 line:97%,end align:center
+Quand la recherche est vide, retrouve
+toute la liste.
 
-00:01:36.373 --> 00:01:38.053 line:97%,end align:center
-les tableaux et les graphiques en Java.
+00:01:29.183 --> 00:01:31.011 line:97%,end align:center
+Ajoute ensuite le stockage.
 
-00:01:39.308 --> 00:01:40.800 line:97%,end align:center
-Suis une mesure à l’écran.
+00:01:31.916 --> 00:01:35.141 line:97%,end align:center
+La collection en mémoire disparaît quand
+le programme s’arrête.
 
-00:01:41.705 --> 00:01:45.576 line:97%,end align:center
-Elle part de l’agent, arrive au serveur,
-puis devient visible sur le client.
+00:01:36.042 --> 00:01:39.886 line:97%,end align:center
+Le stockage écrit les identifiants, les
+noms et les états, puis les relit au
 
-00:01:46.476 --> 00:01:51.033 line:97%,end align:center
-Dans l’architecture cible, le serveur
-peut passer par JDBC, Java Database
+00:01:39.886 --> 00:01:45.249 line:97%,end align:center
+lancement. Vérifie le chargement dans une
+nouvelle instance, avec deux identifiants
 
-00:01:51.033 --> 00:01:53.559 line:97%,end align:center
-Connectivity, pour communiquer avec une
-base de données.
+00:01:45.249 --> 00:01:50.397 line:97%,end align:center
+et un état modifié. Si un fichier
+existant est illisible, signale le défaut
 
-00:01:53.559 --> 00:01:58.532 line:97%,end align:center
-On commence pourtant plus simplement :
-les premiers volets construisent le cœur
+00:01:50.397 --> 00:01:51.875 line:97%,end align:center
+avant de sauvegarder dessus.
 
-00:01:58.533 --> 00:02:00.253 line:97%,end align:center
-métier sur une seule machine.
+00:01:52.776 --> 00:01:56.566 line:97%,end align:center
+Tu peux maintenant distinguer un test des
+règles d’un test de relecture.
 
-00:02:01.153 --> 00:02:04.796 line:97%,end align:center
-On peut tester les équipements, les
-incidents et les droits avant de déplacer
-
-00:02:04.796 --> 00:02:06.127 line:97%,end align:center
-les échanges sur le réseau.
-
-00:02:07.392 --> 00:02:11.881 line:97%,end align:center
-TCP, Transmission Control Protocol,
-transporte dans l’ordre un flux d’octets
-
-00:02:11.881 --> 00:02:17.100 line:97%,end align:center
-entre deux extrémités. En Java,
-ServerSocket écoute sur un port.
-
-00:02:18.000 --> 00:02:21.307 line:97%,end align:center
-Le client crée une Socket pour joindre
-cette adresse et ce port.
-
-00:02:22.207 --> 00:02:26.239 line:97%,end align:center
-La méthode accept attend une connexion
-puis renvoie une autre Socket, dédiée à
-
-00:02:26.239 --> 00:02:30.594 line:97%,end align:center
-ce client. La prise d’écoute reste
-disponible pour le prochain.
-
-00:02:31.850 --> 00:02:35.842 line:97%,end align:center
-Sur notre schéma, le client envoie STATUS
-suivi d’un retour à la ligne.
-
-00:02:36.746 --> 00:02:41.128 line:97%,end align:center
-C’est un exemple de protocole applicatif
-: on décide d’un ensemble de messages et
-
-00:02:41.128 --> 00:02:44.045 line:97%,end align:center
-d’une règle pour savoir où ils finissent.
-
-00:02:44.045 --> 00:02:47.942 line:97%,end align:center
-TCP ne conserve pas des frontières de
-messages.
-
-00:02:48.104 --> 00:02:51.410 line:97%,end align:center
-Ici, c’est le saut de ligne qui permet à
-readLine de terminer sa lecture.
-
-00:02:52.311 --> 00:02:56.168 line:97%,end align:center
-Si le client attend une réponse alors que
-le serveur attend la fin de ligne, les
-
-00:02:56.168 --> 00:02:57.835 line:97%,end align:center
-deux peuvent attendre indéfiniment.
-
-00:02:58.736 --> 00:03:02.929 line:97%,end align:center
-Pour diagnostiquer, vérifie aussi que le
-tampon d’écriture a été envoyé avec
-
-00:03:02.929 --> 00:03:03.507 line:97%,end align:center
-flush.
-
-00:03:04.767 --> 00:03:06.460 line:97%,end align:center
-Fais arriver un deuxième client.
-
-00:03:07.364 --> 00:03:10.994 line:97%,end align:center
-Si la boucle appelle readLine elle-même
-sur le premier client, elle cesse
-
-00:03:10.994 --> 00:03:13.144 line:97%,end align:center
-temporairement d’accepter de nouvelles
-connexions.
-
-00:03:14.045 --> 00:03:18.117 line:97%,end align:center
-On confie la socket acceptée à une tâche,
-représentée par un Runnable.
-
-00:03:19.018 --> 00:03:21.639 line:97%,end align:center
-Un ExecutorService organise les tâches.
-
-00:03:22.539 --> 00:03:26.074 line:97%,end align:center
-Avec plusieurs travailleurs, un client
-lent peut occuper une tâche pendant
-
-00:03:26.074 --> 00:03:27.432 line:97%,end align:center
-qu’une autre traite le suivant.
-
-00:03:28.683 --> 00:03:34.494 line:97%,end align:center
-Dans JavaFX, le fil graphique traite les
-clics et le dessin de la fenêtre.
-
-00:03:34.494 --> 00:03:37.545 line:97%,end align:center
-Lance la lecture réseau dans une tâche de
-fond.
-
-00:03:37.545 --> 00:03:40.891 line:97%,end align:center
-Quand la réponse arrive, demande à
-Platform.runLater de mettre à jour
-
-00:03:40.891 --> 00:03:41.953 line:97%,end align:center
-l’affichage sur le fil graphique.
-
-00:03:41.953 --> 00:03:47.504 line:97%,end align:center
-Il faut distinguer ces deux étapes :
-recevoir la donnée, puis modifier la
-
-00:03:47.504 --> 00:03:48.109 line:97%,end align:center
+00:01:57.808 --> 00:02:00.765 line:97%,end align:center
+JavaFX fournit les composants de la
 fenêtre.
 
-00:03:49.392 --> 00:03:54.647 line:97%,end align:center
-Le volet quatre demande de détailler six
-domaines : équipements, utilisateurs,
+00:02:01.670 --> 00:02:05.581 line:97%,end align:center
+Un Stage représente la fenêtre, une Scene
+contient l’arbre de composants et une
 
-00:03:54.862 --> 00:03:58.643 line:97%,end align:center
-incidents, interface, stockage et
-robustesse.
+00:02:05.581 --> 00:02:07.947 line:97%,end align:center
+VBox range ses enfants dans une colonne.
 
-00:03:58.643 --> 00:04:00.928 line:97%,end align:center
-Commence par écrire une action observable
-pour chacun.
+00:02:08.847 --> 00:02:12.879 line:97%,end align:center
+Place un champ de recherche, un tableau,
+un champ pour le nom et un bouton Ajouter
 
-00:04:01.828 --> 00:04:05.766 line:97%,end align:center
-Par exemple, un administrateur ajoute un
-point d’accès avec un identifiant
+00:02:12.879 --> 00:02:17.395 line:97%,end align:center
+dans cette colonne. Fais afficher la
+fenêtre avec deux lignes de départ avant
 
-00:04:05.766 --> 00:04:11.331 line:97%,end align:center
-inutilisé. Si cet identifiant existe
-déjà, une erreur s’affiche et le parc
+00:02:17.395 --> 00:02:22.409 line:97%,end align:center
+d’écrire le moindre clic. Cette étape
+vérifie que la présentation et la table
 
-00:04:11.331 --> 00:04:12.460 line:97%,end align:center
-conserve le même nombre d’équipements.
+00:02:22.409 --> 00:02:23.807 line:97%,end align:center
+sont correctement branchées.
 
-00:04:12.460 --> 00:04:18.307 line:97%,end align:center
-Ce dernier contrôle est important : le
-refus doit protéger l’état du programme.
+00:02:25.058 --> 00:02:27.478 line:97%,end align:center
+Une TableView affiche une ligne par
+équipement.
 
-00:04:19.558 --> 00:04:24.142 line:97%,end align:center
-Le volet cinq demande un diagramme de
-classes et cinq opérations sur le parc :
+00:02:28.382 --> 00:02:32.253 line:97%,end align:center
+Sa liste observable avertit la table si
+on remplace ou retire des lignes.
 
-00:04:24.316 --> 00:04:28.567 line:97%,end align:center
-ajouter, supprimer, modifier, rechercher
-et lister.
+00:02:33.153 --> 00:02:35.653 line:97%,end align:center
+Chaque colonne précise la valeur à
+afficher.
 
-00:04:28.567 --> 00:04:33.702 line:97%,end align:center
-Sur le dessin, un équipement peut avoir
-plusieurs mesures et plusieurs incidents.
+00:02:36.554 --> 00:02:39.417 line:97%,end align:center
+Pour le nom, elle lit le nom de
+l’équipement de cette ligne.
 
-00:04:33.702 --> 00:04:36.067 line:97%,end align:center
-Chaque mesure représente une observation
-datée.
+00:02:40.317 --> 00:02:43.946 line:97%,end align:center
+Quand on modifie le filtre, on prend une
+nouvelle sélection dans le service et on
 
-00:04:36.968 --> 00:04:39.629 line:97%,end align:center
-Chaque incident décrit un problème qu’on
-peut suivre.
+00:02:43.946 --> 00:02:45.721 line:97%,end align:center
+la copie dans la liste observable.
 
-00:04:40.530 --> 00:04:44.360 line:97%,end align:center
-Un utilisateur peut prendre en charge un
-incident si son rôle le permet.
+00:02:46.621 --> 00:02:50.089 line:97%,end align:center
+Affiche le nombre de résultats séparément
+du total du parc.
 
-00:04:45.261 --> 00:04:49.011 line:97%,end align:center
-Une énumération fixe les valeurs
-possibles d’un état, ce qui évite les
+00:02:50.989 --> 00:02:56.715 line:97%,end align:center
+Tape S W. Une ligne s’affiche, mais les
+deux équipements existent toujours.
 
-00:04:49.011 --> 00:04:50.812 line:97%,end align:center
-variations de texte dans le code.
+00:02:57.975 --> 00:02:59.789 line:97%,end align:center
+Branchons le bouton Ajouter.
 
-00:04:52.058 --> 00:04:54.142 line:97%,end align:center
-Commence en mémoire avec une collection.
+00:03:00.694 --> 00:03:03.933 line:97%,end align:center
+Un clic appelle le service, puis
+rafraîchit la vue si tout s’est bien
 
-00:04:55.046 --> 00:05:00.409 line:97%,end align:center
-Pour tester, ajoute AP-01 puis SW-01.
+00:03:03.933 --> 00:03:08.449 line:97%,end align:center
+passé. En cas de doublon, affiche
+l’erreur près du formulaire.
 
-00:05:00.409 --> 00:05:06.780 line:97%,end align:center
-Recherche AP-01, change sa localisation,
-puis supprime SW-01.
+00:03:09.350 --> 00:03:10.936 line:97%,end align:center
+Essaie le même nom deux fois.
 
-00:05:06.780 --> 00:05:09.213 line:97%,end align:center
-Vérifie ensuite qu’AP-01 est toujours
-présent avec sa nouvelle localisation.
+00:03:11.836 --> 00:03:15.385 line:97%,end align:center
+Au premier clic, la nouvelle ligne
+apparaît si le filtre l’autorise.
 
-00:05:09.213 --> 00:05:14.858 line:97%,end align:center
-Le scénario vérifie le lien entre les
-cinq opérations sans dépendre d’une
+00:03:16.285 --> 00:03:19.713 line:97%,end align:center
+Au deuxième, le message s’affiche et le
+total reste identique.
 
-00:05:14.858 --> 00:05:16.108 line:97%,end align:center
-interface graphique.
+00:03:20.613 --> 00:03:24.565 line:97%,end align:center
+Pour faire évoluer l’exercice, ajoute un
+bouton qui met l’équipement sélectionné
 
-00:05:17.350 --> 00:05:21.127 line:97%,end align:center
-Persister une donnée signifie la
-conserver après l’arrêt du programme.
+00:03:24.565 --> 00:03:29.672 line:97%,end align:center
+hors ligne. Recharge la vue et observe
+que son identifiant et le total restent
 
-00:05:22.031 --> 00:05:26.346 line:97%,end align:center
-Dans le volet six, JSON est un format
-possible pour écrire les attributs et les
+00:03:29.672 --> 00:03:30.371 line:97%,end align:center
+stables.
 
-00:05:26.346 --> 00:05:32.233 line:97%,end align:center
-liens. JSON, JavaScript Object Notation,
-représente ces données sous forme de
+00:03:31.642 --> 00:03:35.539 line:97%,end align:center
+Quand le service devient distant, la
+fenêtre ne doit pas attendre sa réponse
 
-00:05:32.233 --> 00:05:37.649 line:97%,end align:center
-texte structuré. Enregistre l’identifiant
-de l’équipement dans une mesure, au lieu
+00:03:35.539 --> 00:03:39.616 line:97%,end align:center
+sur le fil graphique. Le réseau utilise
+une tâche de fond.
 
-00:05:37.649 --> 00:05:40.862 line:97%,end align:center
-de recopier toutes les informations de
-l’équipement dans chaque mesure.
+00:03:40.516 --> 00:03:44.791 line:97%,end align:center
+Dans l’exemple du poly, un serveur attend
+une connexion avec accept, puis lit une
 
-00:05:42.142 --> 00:05:46.671 line:97%,end align:center
-Voici la sortie d’un test exécuté avec le
-code de sauvegarde de NetMonitor.
+00:03:44.791 --> 00:03:46.498 line:97%,end align:center
+demande sur la socket obtenue.
 
-00:05:47.576 --> 00:05:51.070 line:97%,end align:center
-On écrit deux équipements et on les relit
-dans un nouveau gestionnaire, vide au
+00:03:47.398 --> 00:03:50.140 line:97%,end align:center
+La convention choisie est une ligne par
+demande.
 
-00:05:51.070 --> 00:05:53.395 line:97%,end align:center
-départ. Il en retrouve deux.
+00:03:51.041 --> 00:03:53.366 line:97%,end align:center
+Le client écrit la ligne et envoie le
+tampon.
 
-00:05:53.395 --> 00:05:56.581 line:97%,end align:center
-Ensuite on rend le fichier principal
-illisible.
+00:03:54.266 --> 00:03:58.379 line:97%,end align:center
+Après réception, Platform run Later
+permet d’appliquer la réponse sur le fil
 
-00:05:56.581 --> 00:06:02.011 line:97%,end align:center
-Fais une pause : que devrait faire
-NetMonitor si la copie de secours est
+00:03:58.379 --> 00:04:01.914 line:97%,end align:center
+graphique. Simule deux secondes
+d’attente.
 
-00:06:02.011 --> 00:06:06.917 line:97%,end align:center
-encore bonne ? Regarde la troisième
-ligne.
+00:04:02.815 --> 00:04:06.081 line:97%,end align:center
+Tu dois encore pouvoir déplacer la
+fenêtre, puis voir le résultat
 
-00:06:06.917 --> 00:06:11.258 line:97%,end align:center
-Deux équipements sont récupérés depuis le
-fichier point bak.
-
-00:06:11.446 --> 00:06:15.586 line:97%,end align:center
-Enfin, j’ai rendu les deux fichiers
-illisibles dans le dossier de test.
-
-00:06:15.586 --> 00:06:18.436 line:97%,end align:center
-La relecture renvoie une erreur.
-
-00:06:18.436 --> 00:06:22.024 line:97%,end align:center
-Dans l’application graphique, cela
-désactive la sauvegarde automatique pour
-
-00:06:22.024 --> 00:06:23.557 line:97%,end align:center
-protéger les fichiers existants.
-
-00:06:24.457 --> 00:06:28.194 line:97%,end align:center
-Un parc vide après une erreur ne veut pas
-dire que les données ont été correctement
-
-00:06:28.194 --> 00:06:28.866 line:97%,end align:center
-chargées.
-
-00:06:30.142 --> 00:06:32.763 line:97%,end align:center
-L’authentification vérifie qui se
-connecte.
-
-00:06:33.667 --> 00:06:36.637 line:97%,end align:center
-L’autorisation décide ce que cette
-personne peut faire.
-
-00:06:37.538 --> 00:06:41.503 line:97%,end align:center
-Dans la grille du sujet, l’administrateur
-peut ajouter des équipements, le
-
-00:06:41.503 --> 00:06:43.089 line:97%,end align:center
-technicien peut les consulter.
-
-00:06:43.989 --> 00:06:46.826 line:97%,end align:center
-Les deux peuvent prendre en charge ou
-clôturer un incident.
-
-00:06:47.726 --> 00:06:51.463 line:97%,end align:center
-Dans JavaFX, le clic déclenche un
-gestionnaire d’événement.
-
-00:06:52.363 --> 00:06:56.046 line:97%,end align:center
-Ce gestionnaire appelle une opération qui
-vérifie les droits et les données, puis
-
-00:06:56.046 --> 00:06:58.250 line:97%,end align:center
-l’écran s’actualise si l’action réussit.
-
-00:06:59.151 --> 00:07:02.632 line:97%,end align:center
-Teste un ajout avec les deux profils et
-compare le résultat par rapport aux
-
-00:07:02.632 --> 00:07:03.533 line:97%,end align:center
-droits attendus.
-
-00:07:04.808 --> 00:07:08.894 line:97%,end align:center
-Regarde le tableau de bord de NetMonitor
-avec trois équipements de test.
-
-00:07:09.799 --> 00:07:12.460 line:97%,end align:center
-On a un UP, un WARNING et un DOWN.
-
-00:07:13.360 --> 00:07:17.460 line:97%,end align:center
-Fais une pause : si le point d’accès
-repasse de WARNING à UP, quels compteurs
-
-00:07:17.460 --> 00:07:23.065 line:97%,end align:center
-doivent bouger ? À droite du premier
-total, UP monte à deux et WARNING tombe à
-
-00:07:23.965 --> 00:07:31.734 line:97%,end align:center
-zéro. DOWN reste à un. Le total reste à
-trois : on a changé un état, sans ajouter
-
-00:07:31.734 --> 00:07:34.852 line:97%,end align:center
-d’équipement. Regarde maintenant le
-dernier compteur.
-
-00:07:34.852 --> 00:07:38.024 line:97%,end align:center
-L’incident de latence attend un
-technicien et celui du serveur est déjà
-
-00:07:38.024 --> 00:07:42.917 line:97%,end align:center
-pris en charge. NetMonitor les compte
-tous les deux parmi les incidents
-
-00:07:43.024 --> 00:07:45.417 line:97%,end align:center
-ouverts, car aucun n’est clôturé.
-
-00:07:45.417 --> 00:07:48.441 line:97%,end align:center
-Tu peux distinguer les deux lignes dans
-la liste et lire leur gravité dans le
-
-00:07:48.441 --> 00:07:53.293 line:97%,end align:center
-graphique. Pour tester la recherche,
-retrouve ensuite le même équipement par
-
-00:07:53.293 --> 00:07:55.968 line:97%,end align:center
-son nom, son adresse IP ou sa
-localisation.
-
-00:07:57.225 --> 00:08:00.746 line:97%,end align:center
-Voici la sortie d’une petite maquette
-Java exécutée pour le cours réseau.
-
-00:08:00.746 --> 00:08:04.971 line:97%,end align:center
-Le client A envoie la lettre A, mais
-garde son saut de ligne.
-
-00:08:04.971 --> 00:08:08.291 line:97%,end align:center
-Le client B envoie B avec un saut de
-ligne.
-
-00:08:08.291 --> 00:08:12.256 line:97%,end align:center
-À gauche, le serveur traite un seul
-client à la fois.
-
-00:08:12.256 --> 00:08:17.256 line:97%,end align:center
-Fais une pause : lequel de ces deux
-clients peut recevoir sa réponse avant la
-
-00:08:17.256 --> 00:08:20.051 line:97%,end align:center
-fin de la ligne de A ? Dans cette
-version, aucun.
-
-00:08:20.051 --> 00:08:24.688 line:97%,end align:center
-Le serveur attend la fin de la lecture de
-A avant de traiter B.
-
-00:08:24.688 --> 00:08:28.277 line:97%,end align:center
-À droite, on garde le même test avec deux
-tâches.
-
-00:08:28.277 --> 00:08:33.774 line:97%,end align:center
-Maintenant B reçoit « OK B » alors que A
-n’a toujours pas terminé sa ligne.
-
-00:08:33.774 --> 00:08:38.869 line:97%,end align:center
-Quand A envoie enfin son saut de ligne,
-il reçoit « OK A ».
-
-00:08:40.105 --> 00:08:44.366 line:97%,end align:center
-Même entrée, résultat différent : c’est
-la séparation des tâches qui permet à B
-
-00:08:44.366 --> 00:08:45.240 line:97%,end align:center
-de continuer.
+00:04:06.081 --> 00:04:06.793 line:97%,end align:center
+apparaître.
