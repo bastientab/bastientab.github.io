@@ -9,18 +9,18 @@ const chapters=[
  {title:'L’ultime cachette',shots:6,targets:[[525,396],[621,340],[706,395]],walls:[[483,394,14,78],[568,394,14,78],[525,348,101,14],[588,386,14,94],[656,386,14,94],[622,333,92,14],[674,392,14,82],[739,392,14,82],[705,343,91,15],[621,281,170,15]],barrels:[[630,404],[719,405]]}
 ];
 function bird(c,x,y,action=false){
- ellipse(c,x,y,16,14,action?'#dc724d':'#ad5042');shape(c,[[x-11,y-6],[x-24,y-13],[x-19,y+1],[x-25,y+9],[x-11,y+5]],'#984541');
- ellipse(c,x-2,y+5,9,7,'#e28a60');shape(c,[[x+9,y-3],[x+22,y+1],[x+10,y+6]],'#f7d47c');circle(c,x+6,y-5,4,'#fcf0c4');circle(c,x+7,y-5,2,'#453d39');line(c,x+1,y-11,x+10,y-9,'#744140',2);
+ ellipse(c,x,y,17,15,'#963d3a');ellipse(c,x,y-1,15,13,gradient(c,x,y-14,x,y+12,action?['#ffaf58','#ec5549']:['#fb796c','#bd4e4c']));shape(c,[[x-11,y-6],[x-24,y-13],[x-19,y+1],[x-25,y+9],[x-11,y+5]],'#984541');
+ ellipse(c,x-2,y+5,9,7,'#f5b27a');shape(c,[[x+9,y-3],[x+22,y+1],[x+10,y+6]],'#f7d47c');circle(c,x+6,y-5,4,'#fcf0c4');circle(c,x+7,y-5,2,'#453d39');line(c,x+1,y-11,x+10,y-9,'#744140',2);
 }
 function bandit(c,t){
- const {x,y}=t;circle(c,x,y,17,'#485a45');circle(c,x-11,y-12,7,'#485a45');circle(c,x+11,y-12,7,'#485a45');circle(c,x,y,15,'#8fa65d');ellipse(c,x,y+4,10,7,'#788853');circle(c,x-3,y+4,1.8,'#445348');circle(c,x+3,y+4,1.8,'#445348');circle(c,x-6,y-5,4.4,'#f3edc8');circle(c,x+6,y-5,4.4,'#f3edc8');circle(c,x-5,y-5,2,'#384144');circle(c,x+5,y-5,2,'#384144');
+ const {x,y}=t;circle(c,x,y,17,'#4a7842');circle(c,x-11,y-12,7,'#4a7842');circle(c,x+11,y-12,7,'#4a7842');circle(c,x,y,15,'#98c568');ellipse(c,x,y+4,10,7,'#76ab53');circle(c,x-3,y+4,1.8,'#445348');circle(c,x+3,y+4,1.8,'#445348');circle(c,x-6,y-5,4.4,'#f3edc8');circle(c,x+6,y-5,4.4,'#f3edc8');circle(c,x-5,y-5,2,'#384144');circle(c,x+5,y-5,2,'#384144');
 }
 export const birds={title:'Plumes et fracas',tag:'04 / PRÉCISION',description:'Un lance-pierre, une réserve de plumes, six fortins.',how:'Tire la plume en arrière puis relâche. Détruis les cachettes en six niveaux, sans gaspiller les tirs. Une onde de choc par tir. Au clavier : flèches pour viser, Entrée ou Espace pour lancer puis déclencher l’onde.',
 make({ctx:c,tone,end,info,button}){
  let stage=0,score=0,stock=4,age=0,angle=-.67,power=.85,drag=false,shot=null,clear=0,burst=false,bits=[],walls=[],foes=[],barrels=[],used=0;
  function load(){
   const m=chapters[stage];stock=m.shots;shot=null;clear=0;burst=false;used=0;angle=-.66;power=.83;
-  walls=m.walls.map(([x,y,w,h],i)=>({x,y,w,h,hp:h>20?2.45:2.6,i}));foes=m.targets.map(([x,y])=>({x,y,live:true,vy:0}));barrels=(m.barrels||[]).map(([x,y])=>({x,y,live:true}));
+  walls=m.walls.map(([x,y,w,h],i)=>({x,y,w,h,hp:h>20?2.45:2.6,vy:0,i}));foes=m.targets.map(([x,y])=>({x,y,live:true,vy:0}));barrels=(m.barrels||[]).map(([x,y])=>({x,y,live:true}));
  }
  function launcher(){return {x:HOME.x-Math.cos(angle)*(70*power),y:HOME.y-Math.sin(angle)*(70*power)};}
  function fire(){
@@ -37,6 +37,14 @@ make({ctx:c,tone,end,info,button}){
  function skill(){if(shot&&!burst&&shot.time>.15){burst=true;explode(shot.x,shot.y,'bird');}}
  function update(dt){
   age+=dt;
+  for(const w of walls){
+   if(w.hp<=0||w.w<42||w.y+w.h/2>=FLOOR)continue;
+   const supports=walls.filter(a=>a!==w&&a.hp>0&&a.y-a.h/2>=w.y+w.h/2-2&&Math.abs(a.x-w.x)<w.w/2+a.w/2-5);
+   const surf=supports.reduce((n,a)=>Math.min(n,a.y-a.h/2),FLOOR);
+   if(w.y+w.h/2<surf-.6){w.vy+=380*dt;const shift=Math.min(surf-w.y-w.h/2,w.vy*dt);w.y+=shift;
+       for(const z of foes)if(z.live&&Math.abs(z.x-w.x)<w.w/2+8&&Math.abs(z.y-w.y)<w.h/2+16&&w.vy>94){z.live=false;score+=550;dust(c,z.x,z.y,12,'#c7cd82',bits);}
+   }else w.vy=0;
+  }
   for(const z of foes){if(!z.live)continue;
    const supports=walls.filter(w=>w.hp>0&&w.x-w.w/2<z.x&&w.x+w.w/2>z.x&&w.y-w.h/2>=z.y+16);
    const surf=supports.reduce((n,w)=>Math.min(n,w.y-w.h/2),FLOOR);
@@ -59,12 +67,12 @@ make({ctx:c,tone,end,info,button}){
   info('Fortin '+(stage+1)+'/'+chapters.length+' · '+stock+' plumes en réserve · '+score+' pts');
  }
  function draw(dt){
-  c.fillStyle=gradient(c,0,0,0,520,['#d98d61','#e9ae72','#f19b63']);c.fillRect(0,0,800,500);
-  glow(c,591,116,143,'#ffe19a86');circle(c,591,116,58,'#f9d38a');
-  for(let i=0;i<4;i++){const w=120+i*13,x=90+i*194,y=182+(i*32)%56;ellipse(c,x,y,w,8,'#f6c69187');}
-  shape(c,[[0,328],[143,233],[236,298],[334,210],[441,307],[568,239],[674,281],[800,248],[800,500],[0,500]],'#ad7759');
-  shape(c,[[0,377],[133,336],[228,374],[340,310],[421,343],[481,320],[605,361],[695,299],[800,347],[800,500],[0,500]],'#8f7455');
-  rectangle(c,0,FLOOR,800,500-FLOOR,'#6d5645');rectangle(c,0,FLOOR,800,4,'#e8ae76');
+  c.fillStyle=gradient(c,0,0,0,520,['#77bfd7','#a1d9e3','#e8e3b2']);c.fillRect(0,0,800,500);
+  glow(c,591,116,143,'#fff0ae86');circle(c,591,116,58,'#faeab5');
+  for(let i=0;i<4;i++){const w=120+i*13,x=90+i*194,y=182+(i*32)%56;ellipse(c,x,y,w,8,'#eff8e6ab');}
+  shape(c,[[0,328],[143,233],[236,298],[334,210],[441,307],[568,239],[674,281],[800,248],[800,500],[0,500]],'#83b194');
+  shape(c,[[0,377],[133,336],[228,374],[340,310],[421,343],[481,320],[605,361],[695,299],[800,347],[800,500],[0,500]],'#73a86f');
+  rectangle(c,0,FLOOR,800,500-FLOOR,'#957452');rectangle(c,0,FLOOR,800,9,'#82ab53');
   for(let i=0;i<71;i++){const x=(i*93+31)%803,y=441+(i*29+19)%57;line(c,x,y,x+10+(i%6),y+(i%3),i%2?'#8b654f':'#544b43',1.5);}
   for(const w of walls){if(w.hp<=0)continue;const x=w.x-w.w/2,y=w.y-w.h/2;
    rectangle(c,x,y,w.w,w.h,'#4e4541',2);rectangle(c,x+2,y+1,w.w-4,w.h-4,w.h>20?'#af805e':'#c39264',2);

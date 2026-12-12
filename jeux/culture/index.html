@@ -2,30 +2,32 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culture G · Bastien / Jeux</title><meta name="description" content="Des questions pour jouer, réfléchir et apprendre. Entraînement, défi du jour et frise chronologique.">
+<title>Culture G</title><meta name="description" content="Culture G : entraînement, défi du jour, mode classé et frise.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#app">Aller au contenu</a>
-<header class="mast"><a href="../" aria-label="Retour à l’espace Jeux">← <span>Jeux</span></a><span class="mast-right">CABINET DE CURIOSITÉS <span class="mark">✦</span></span></header>
+<header class="mast"><a href="../" aria-label="Retour aux jeux"><span aria-hidden="true">←</span> Jeux</a><button type="button" class="back source-button" id="credits">Sources</button></header>
 <main id="app">
-<section id="home">
-<div class="intro">
-<div><p class="eyebrow"><span class="dot"></span> LE JEU DE CULTURE G</p><h1>Tu savais<span class="accent">&nbsp;?</span></h1><p class="lede">De la première console à la dernière planète. Une question, une réponse, et le petit détail qui te restera.</p></div>
-<div class="stamp" aria-hidden="true"><div>TOUT BON<br>À SAVOIR<br><span>✦</span></div></div>
-</div>
+<section id="home" aria-labelledby="home-title">
+<h1 id="home-title" tabindex="-1">Culture G</h1>
 <div class="modes">
-<div class="daily panel"><p class="eyebrow"><span class="dot"></span> DÉFI DU JOUR <span id="today" class="date"></span></p><h2>À armes égales.</h2><p>Le même quiz classé pour tout le monde, en une tentative. Sans compte, joue une manche séparée.</p><div class="actions"><button id="ranked">Jouer classé <span aria-hidden="true">→</span></button><button id="daily" class="secondary">Jouer sans compte</button></div><p class="mode-note" id="ranked-msg" role="status"></p></div>
-<div class="timeline panel"><p class="eyebrow">01 / Frise</p><h2>Avant ou après&nbsp;?</h2><p>Un événement, deux dates repères. Trouve sa place dans l’histoire.</p><button id="timeline" class="secondary">Ouvrir la frise&nbsp; →</button></div>
+<button id="training" class="mode mode-primary" type="button"><strong>Entraînement</strong><span>Choisis un thème ou mélange tout.</span><span class="mode-arrow" aria-hidden="true">→</span></button>
+<button id="daily" class="mode" type="button"><strong>Défi du jour</strong><span id="daily-caption">Sans compte, hors classement.</span><span class="mode-arrow" aria-hidden="true">→</span></button>
+<button id="ranked" class="mode" type="button"><strong>Classé</strong><span>Le quiz du jour, avec classement.</span><span class="mode-arrow" aria-hidden="true">→</span></button>
 </div>
-<div class="practice">
-<div class="section-head"><div><p class="eyebrow">02 / ENTRAÎNEMENT</p><h2>Choisis ton terrain.</h2></div><p id="count" aria-live="polite"></p></div>
-<div class="practice-controls"><label>Nombre de questions <select id="round-size"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label><button id="mixed">Un peu de tout&nbsp; →</button></div>
+<p class="mode-note" id="ranked-msg" role="status"></p>
+<button id="timeline" class="text-action" type="button">Frise chronologique <span aria-hidden="true">→</span></button>
+</section>
+<section id="practice" hidden aria-labelledby="practice-title">
+<button class="back" id="practice-back" type="button">← Modes de jeu</button>
+<h1 id="practice-title" tabindex="-1">Entraînement</h1>
+<div class="practice-controls"><label>Nombre de questions <select id="round-size"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option></select></label><button id="mixed" type="button">Tous les thèmes <span aria-hidden="true">→</span></button></div>
+<p id="bank-status" role="status"></p>
 <div class="categories" id="categories" aria-label="Thèmes"></div>
-</div>
 </section>
 <section id="play" class="play panel" hidden>
-<div class="play-head"><button class="back" id="exit">← Accueil</button><span id="play-mode" class="eyebrow"></span><span id="progress-label"></span></div>
+<div class="play-head"><button class="back" id="exit">← Retour</button><span id="play-mode" class="eyebrow"></span><span id="progress-label"></span></div>
 <div id="meter" role="progressbar" aria-label="Avancement de la manche" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 <div class="play-body">
 <p id="q-category" class="eyebrow"></p>
@@ -41,11 +43,11 @@
 </section>
 <section id="end" class="panel end" hidden>
 <p id="end-label" class="eyebrow"></p><h1 id="end-title" tabindex="-1"></h1><p class="big-score" id="end-score"></p><p id="end-text"></p>
-<div class="actions"><button id="retry">Rejouer</button><button id="finish" class="secondary">Retour aux thèmes</button></div>
+<div class="actions"><button id="retry">Rejouer</button><button id="finish" class="secondary">Modes de jeu</button></div>
 <details id="review"><summary>Revoir les réponses</summary><ol id="review-list"></ol></details>
 </section>
 </main>
-<footer><span>TU SAVAIS ? <span class="mark">✦</span> CULTURE G</span><button class="back" id="credits">Sources et crédits</button></footer>
+
 <dialog id="credits-dialog" aria-labelledby="credits-title"><button class="back" id="close-credits">Fermer ×</button><h2 id="credits-title">Sources et crédits</h2><p>La banque réunit des questions originales, des exercices calculés et des questions adaptées de sources ouvertes. Les références disponibles sont affichées avec les réponses.</p><p id="bank-credits"></p><details><summary>Données de progression</summary><p>La pratique et la frise sont enregistrées sur cet appareil. Le défi classé utilise séparément le compte et le serveur Supabase.</p></details></dialog>
 <script type="module" src="quiz.js"></script>
 </body></html>

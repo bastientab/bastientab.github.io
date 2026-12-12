@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), dialog=$('#account'), auth=$('#account-for
 const game=$('#board-game'), period=$('#board-period'), list=$('#board-list'), status=$('#board-status'), note=$('#board-note');
 let generation=0, busy=false;
 const fmt=new Intl.NumberFormat('fr');
-function noteOf(g){return g==='detective'?'Seuls le pseudo et le nombre de dossiers terminés sont partagés, sur option.':g==='quiz'?'Les points du défi classé sont calculés par le serveur.':'Records déclarés par le jeu, pour jouer entre amis. Ce tableau n’est pas un système anti-triche de compétition.';}
+function noteOf(g){return g==='detective'?'Seuls le pseudo et le nombre de dossiers terminés sont partagés, sur option.':g==='quiz'?'Les points du défi classé sont calculés par le serveur.':'Records des versions maison ; scores non certifiés.';}
 async function board(){
   const req=++generation, g=game.value;
   period.options[2].hidden=g!=='quiz'; period.disabled=g==='detective';

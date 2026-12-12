@@ -1,6 +1,6 @@
-import {makeTimeline, roundQuestions, categoryLabels, kinds, formatInt} from './rounds.js';
+import {makeTimeline, roundQuestions, categoryLabels, kinds} from './rounds.js';
 const $=id=>document.getElementById(id);
-const ui=Object.fromEntries(['home','play','end','today','ranked','daily','timeline','ranked-msg','count','round-size','mixed','categories','exit','play-mode','progress-label','meter','q-category','prompt','visual','options','feedback','verdict','explanation','question-source','play-error','keyboard','next','end-label','end-title','end-score','end-text','retry','finish','review','review-list','credits','credits-dialog','close-credits','bank-credits'].map(id=>[id,$(id)]));
+const ui=Object.fromEntries(['home','home-title','practice','practice-title','practice-back','training','play','end','ranked','daily','daily-caption','timeline','ranked-msg','bank-status','round-size','mixed','categories','exit','play-mode','progress-label','meter','q-category','prompt','visual','options','feedback','verdict','explanation','question-source','play-error','keyboard','next','end-label','end-title','end-score','end-text','retry','finish','review','review-list','credits','credits-dialog','close-credits','bank-credits'].map(id=>[id,$(id)]));
 const storeKey='bastien-jeux-culture-v1';
 function readLocal(){try{const p=JSON.parse(localStorage.getItem(storeKey)||'{}');return {seen:Array.isArray(p?.seen)?p.seen.slice(-1500):[],daily:p?.daily||null,answered:Number.isFinite(p?.answered)?p.answered:0,right:Number.isFinite(p?.right)?p.right:0};}catch{return {seen:[],daily:null,answered:0,right:0};}}
 let local=readLocal(); const writeLocal=()=>{try{localStorage.setItem(storeKey,JSON.stringify(local));}catch{/* private mode */}};
@@ -9,14 +9,15 @@ const date=()=>{const parts=new Intl.DateTimeFormat('fr-FR',{year:'numeric',mont
 const keyText=['1','2','3','4'];
 const numeric=n=>typeof n==='number'&&Number.isFinite(n);
 function node(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
-function show(region){for(const id of ['home','play','end'])ui[id].hidden=id!==region;window.scrollTo(0,0);}
+function show(region){for(const id of ['home','practice','play','end'])ui[id].hidden=id!==region;window.scrollTo(0,0);}
 function message(text){ui['ranked-msg'].textContent=text||'';}
-function showHome(){if(inflight)return;show('home');current=null;ui.mixed.focus({preventScroll:true});renderCounter();setRetryDaily();}
-function renderCounter(){ui.count.textContent=bank.length?formatInt(bank.length)+' questions'+(local.answered?' · '+formatInt(local.answered)+' réponses sur cet appareil':''):'Chargement de la banque…';}
-function setRetryDaily(){ui.daily.textContent=(local.daily?.date===date()?'Reprendre / revoir sans compte':'Jouer sans compte');}
+function showHome(){if(inflight)return;show('home');current=null;ui['home-title'].focus({preventScroll:true});setRetryDaily();}
+function showPractice(){if(inflight)return;show('practice');current=null;message('');ui['practice-title'].focus({preventScroll:true});}
+function exitMode(){if(current?.mode==='practice')showPractice();else showHome();}
+function setRetryDaily(){ui['daily-caption'].textContent=(local.daily?.date===date()?'Reprendre ou revoir, sans compte.':'Sans compte, hors classement.');}
 function addSource(target,title,url){const a=node('a',title);a.href=url;a.target='_blank';a.rel='noreferrer noopener';target.append(a);}
 function describeSource(q, target, lead=''){target.replaceChildren();if(!q.source&&!q.kind)return;if(lead)target.append(lead);if(q.kind)target.append((kinds[q.kind]??q.kind)+(q.source?' · ':''));if(q.source)addSource(target,q.sourceLabel||'Source',q.source);}
-function renderCategories(){const grouped=new Map();for(const q of bank)grouped.set(q.category,(grouped.get(q.category)||0)+1);ui.categories.replaceChildren();for(const [id,[label,symbol]] of Object.entries(categoryLabels)){const count=grouped.get(id)||0;if(!count)continue;const b=node('button');const icon=node('span',symbol);icon.setAttribute('aria-hidden','true');b.append(icon,node('span',label),node('small',formatInt(count)));b.type='button';b.addEventListener('click',()=>practice(id));ui.categories.append(b);}}
+function renderCategories(){const grouped=new Set(bank.map(q=>q.category));ui.categories.replaceChildren();for(const [id,[label]] of Object.entries(categoryLabels)){if(!grouped.has(id))continue;const b=node('button',label);b.type='button';b.addEventListener('click',()=>practice(id));ui.categories.append(b);}}
 function start(mode, qs, extra={}){
   if(!qs.length){message('Aucune question disponible pour le moment.');return;}
   current={mode,qs,results:[],index:0,score:0,activeResult:null,...extra};
@@ -113,13 +114,13 @@ function finish(){
   ui.retry.hidden=run.mode==='ranked'||run.mode==='daily';
   ui.review.open=false;ui.review.hidden=!run.results.length;ui['review-list'].replaceChildren();
   for(const entry of run.results){if(!entry.q)continue;const li=node('li',entry.q.prompt),ans=entry.q.options[entry.answer];const response=node('span',(entry.correct?'✓ ':'✗ ')+(ans??''));const exp=node('span',entry.explanation??'');li.append(response,exp);ui['review-list'].append(li);}
+  ui.finish.textContent=run.mode==='practice'?'Retour aux thèmes':'Modes de jeu';
   ui['end-title'].focus({preventScroll:true});
 }
-ui.mixed.onclick=()=>practice();ui.daily.onclick=daily;ui.ranked.onclick=ranked;ui.timeline.onclick=timeline;
-ui.exit.onclick=showHome;ui.finish.onclick=showHome;ui.next.onclick=next;ui.retry.onclick=()=>{if(current?.mode==='timeline')timeline();else practice(current?.category);};
+ui.training.onclick=showPractice;ui['practice-back'].onclick=showHome;ui.mixed.onclick=()=>practice();ui.daily.onclick=daily;ui.ranked.onclick=ranked;ui.timeline.onclick=timeline;
+ui.exit.onclick=exitMode;ui.finish.onclick=exitMode;ui.next.onclick=next;ui.retry.onclick=()=>{if(current?.mode==='timeline')timeline();else practice(current?.category);};
 ui.credits.onclick=()=>ui['credits-dialog'].showModal();ui['close-credits'].onclick=()=>ui['credits-dialog'].close();
 window.addEventListener('keydown',e=>{if(ui.play.hidden||inflight||ui['credits-dialog'].open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/^[1-4]$/.test(e.key)){e.preventDefault();choose(Number(e.key)-1);}else if(e.key==='Enter'&&current?.activeResult&&!['BUTTON','A','SUMMARY'].includes(document.activeElement?.tagName)){e.preventDefault();next();}});
-ui.today.textContent=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',timeZone:'Europe/Paris'}).format(new Date());
-ui.mixed.disabled=true;ui.daily.disabled=true;setRetryDaily();
+ui.mixed.disabled=true;ui.daily.disabled=true;ui['bank-status'].textContent='Chargement des questions…';setRetryDaily();
 ui['bank-credits'].append('Les fiches en provenance d’');addSource(ui['bank-credits'],'OpenQuizzDB','https://www.openquizzdb.org/');ui['bank-credits'].append(' sont attribuées à leurs auteurs et distribuées sous licence ');addSource(ui['bank-credits'],'CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/deed.fr');ui['bank-credits'].append('. Les données géographiques adaptées de ');addSource(ui['bank-credits'],'mledoze/countries','https://github.com/mledoze/countries');ui['bank-credits'].append(' relèvent de l’ODbL 1.0 ; voir les détails dans les fichiers de données.');
-Promise.all(['original-bank.json','geo-bank.json','openquizz-bank.json'].map(file=>fetch(new URL(file,import.meta.url)).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}))).then(data=>{bank=data.flat();renderCounter();renderCategories();ui.mixed.disabled=false;ui.daily.disabled=false;}).catch(()=>{ui.count.textContent='Banque indisponible. Recharge la page pour réessayer.';});
+Promise.all(['original-bank.json','geo-bank.json','openquizz-bank.json'].map(file=>fetch(new URL(file,import.meta.url)).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}))).then(data=>{bank=data.flat();renderCategories();ui['bank-status'].textContent='';ui.mixed.disabled=false;ui.daily.disabled=false;}).catch(()=>{ui['bank-status'].textContent='Questions indisponibles. Recharge la page pour réessayer.';ui['daily-caption'].textContent='Indisponible pour le moment.';});
