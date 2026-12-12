@@ -1,3 +1,7 @@
+import {casesA} from './dossiers-s2a.js';
+import {casesB} from './saison2b.js';
+import {casesFinal} from './dossiers-finale.js';
+
 const c=(id,kind,x,y,label,text,quote='',needs=[])=>({id,kind,x,y,label,text,quote,needs});
 const room=(id,label,palette,props,description)=>({id,label,palette,props,description});
 
@@ -207,4 +211,5 @@ export const dossiers=[
  ],
  cross:{from:'photo',requires:['slip7','copy7','hooks'],text:'L’annotation au dos de la photo du premier dossier te ramenait à la salle basse. Le badge 17 expliquait l’accès, et non la propriété. Avec les deux fiches, tu comprends maintenant pourquoi le « 43 » du catalogue ne suffisait pas. Le violon de Claire n’était pas un lot perdu : sa vieille étiquette gardait le souvenir d’un prêt.'}
 }
+ ,...casesA, ...casesB, ...casesFinal
 ];

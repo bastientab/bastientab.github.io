@@ -65,10 +65,44 @@ function person(x,y,coat='#758b93',player=false){
  <path d="M-10 -66q-1-11 10-12 11 0 11 12l-2 6-7 5-9-5z" fill="#ba916e" stroke="#654b39" stroke-width="1.3"/><path d="M-12 -69q0-11 12-11 11 0 12 11l-9-1-7-3-7 4" fill="#352c26"/>
  ${player?`<path d="M-16 -72h31m-24-1 3-10h13l4 10" stroke="#bfa583" fill="#4a514f" stroke-width="2"/><path d="M-4 -87h8l-4 5z" fill="#f3bd71"/>`:''}</g>`;
 }
+function themeFor(r){
+ if(r.theme)return r.theme;
+ const names=r.label.toLowerCase();
+ for(const [code,re] of [
+  ['greenhouse',/serre|jardin|pépinière|verger/],['gallery',/galerie|exposition|vitrine/],
+  ['stage',/scène|théâtre|danse|loges|concert/],['studio',/studio|radio|montage|ondes/],
+  ['workshop',/atelier|restauration|reprographie|imprim|reliure|moulin/],['archives',/archive|regist|lecture|inventaire/],
+  ['warehouse',/réserve|dépôt|stock|passerelle|accès|quai/],['lounge',/foyer|café|salon|association/]
+ ])if(re.test(names))return code;
+ return 'office';
+}
+function themed(r,p){
+ const [wall,shade,floor,deep,acc,middle]=p;
+ switch(themeFor(r)){
+  case 'greenhouse':
+   return `<g opacity=".86"><path d="M56 42L650 29v241L56 362Z" fill="#435952" stroke="#799386" stroke-width="2"/><path d="M76 45v309m102-311v297m111-300v284m108-286v272m120-275v256m114-256v238M61 133 652 83M60 221 652 165" stroke="#273d37" stroke-width="5"/><path d="M65 328q89-57 143-2m-71 21q31-82 56-94m373 35q38-55 79-43m-22 38q3-56 34-82" fill="none" stroke="#52684a" stroke-width="13"/><path d="M67 328q51-37 63-28m445-33q35-40 70-35" stroke="#80975c" fill="none" stroke-width="8"/></g>`;
+  case 'gallery':
+   return `<g opacity=".9"><path d="M106 68h654" stroke="#aa9a81" stroke-width="3"/>${[177,282,710].map((x,i)=>`<g transform="translate(${x} 108)"><path d="M0-38v27" stroke="#999782"/><rect x="-32" y="-11" width="64" height="73" fill="#292827" stroke="#af9270" stroke-width="4"/><path d="M-25 55 5 1 24 55" stroke="${i===1?'#8f5c53':'#728e8b'}" fill="none" stroke-width="10"/><rect x="34" y="46" width="15" height="7" fill="#bbbaaa"/></g>`).join('')}</g>`;
+  case 'stage':
+   return `<g opacity=".92"><path d="M0 26h211q-25 91-120 128L0 294Z M900 41 730 28q25 133 110 142l60 102Z" fill="#58343c" stroke="#824f57" stroke-width="2"/><path d="M43 40q-6 129-42 183m79-185q-5 91-65 149m100-145q-17 73-43 104m805-89q1 146 23 164m-52-172q19 83 56 119m-110-117q16 67 34 85" fill="none" stroke="#b37b7d" stroke-width="2" opacity=".55"/></g>`;
+  case 'studio':
+   return `<g transform="translate(742 139)" opacity=".92"><rect width="99" height="162" fill="#222b2e" stroke="#596466" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M7 ${22+i*38}h85" stroke="#101c22" stroke-width="27"/><circle cx="21" cy="${22+i*38}" r="3" fill="${i===2?'#da865f':'#a0c09c'}"/><path d="M43 ${22+i*38}h32" stroke="#627075" stroke-width="4"/>`).join('')}</g>`;
+  case 'workshop':
+   return `<g transform="translate(100 128)" opacity=".88"><rect width="119" height="133" fill="#434a3c" stroke="#928667" stroke-width="2"/><path d="M11 30h97m-97 28h97m-97 28h97" stroke="#686b59" stroke-width="2" stroke-dasharray="2 7"/><path d="M24 28h25m-13-7v47m41-32 31 16-9 12-29-16m-18 17 20 24-10 9-21-26" fill="none" stroke="#a39873" stroke-width="5"/><rect x="8" y="105" width="103" height="7" fill="#74614b"/></g>`;
+  case 'archives':
+   return shelf(754,124,104,161,p)+`<path d="M35 116h40m-20 1v95" stroke="#bbc2a2" stroke-width="1" opacity=".4"/><text x="35" y="111" fill="#b9bca5" opacity=".6" font-family="monospace" font-size="9">COTES</text>`;
+  case 'warehouse':
+   return `<g transform="translate(756 310)" opacity=".91"><path d="M0 13 40 0l44 12-47 15zm7-24 35-13 37 10-37 14z" fill="#9d8162"/><path d="M0 13v44l39 14V27Zm39 14 45-15v42L39 71z" fill="#695e4c" stroke="#574837" stroke-width="2"/><path d="M7-11v20l33 12V1zm33 12 39-15V5L40 21z" fill="#7a6a55"/><path d="M40 43h15m-14 3h7" stroke="#c1aa84" stroke-width="2"/></g>`;
+  case 'lounge':
+   return `<g transform="translate(80 310)"><path d="M5-30q20-10 63-2 9 2 10 12v41H5z" fill="#5b4145" stroke="#8f6360" stroke-width="2"/><path d="M2 5h76v14H2zm11 14v18m50-18v18" stroke="#332b2b" stroke-width="5"/><path d="M29-28V5m25-34v34" stroke="#99716e" stroke-width="2" opacity=".66"/></g>`;
+  default:return '';
+ }
+}
 function dress(r,p){
  const [wall,shade,floor,deep,acc,middle]=p;
  const map={cabinet:'LENOIR / ENQUÊTES',reserve:'STOCK INSTRUMENTS',atelier:'LUTHERIE BESSON',scene:'MARCHÉ DU QUAI',service:'DÉPART ÉLECTRIQUE B',cafe:'CAFÉ DU QUAI',archives:'ARCHIVES MUNICIPALES',back:'ACCÈS ANNEXE',vault:'COTES S-B — 01 À 41',hall:'SALLE DU THÉÂTRE',print:'BON À TIRER',regie:'RÉGIE · CANAL 04',quai:'GARE · QUAI B',bagages:'OBJETS TROUVÉS',guichet:'CORRESPONDANCES',studio:'RADIO TRAVERSE',bande:'ARCHIVE SONORE',montage:'SALLE DE MONTAGE',inventaire:'INVENTAIRE · FONDS 43',restauration:'RÉSERVE DE RESTAURATION',loges:'LE CONSERVATOIRE'};
- const sign=`<g transform="translate(437 87)"><rect width="194" height="28" fill="${deep}" stroke="${floor}" stroke-width="1.5"/><text x="97" y="18" fill="${acc}" opacity=".72" font-size="10" font-family="monospace" text-anchor="middle" letter-spacing="2">${map[r.id]}</text></g>`;
+ const name=map[r.id]||r.label.toLocaleUpperCase('fr-FR').slice(0,31);
+ const sign=`<g transform="translate(437 87)"><rect width="194" height="28" fill="${deep}" stroke="${floor}" stroke-width="1.5"/><text x="97" y="18" fill="${acc}" opacity=".72" font-size="10" font-family="monospace" text-anchor="middle" letter-spacing="2">${safe(name)}</text></g>`;
  let detail='';
  if(['quai','guichet'].includes(r.id)){
   detail=`<path d="M0 56h900v80H0z" fill="#122629" opacity=".8"/><path d="M0 78h900M0 109h900" stroke="#526765" stroke-width="2"/><rect x="70" y="72" width="167" height="38" fill="#304451" stroke="#5f7c85" stroke-width="2"/><text x="153" y="96" text-anchor="middle" fill="#e5e2bd" font-family="monospace" font-size="13">B · 06:08</text>`;
@@ -127,11 +161,14 @@ export function renderScene(room,chapter,found,selected){
  <radialGradient id="vig"><stop offset=".45" stop-color="#020709" stop-opacity="0"/><stop offset="1" stop-color="#020709" stop-opacity=".65"/></radialGradient>
  <pattern id="grain" width="13" height="9" patternUnits="userSpaceOnUse"><path d="M1 2h1m8 4h1m-6 2h1m5 -8h1m-7 1h1" fill="none" stroke="#f2d394" opacity=".8" stroke-width="1"/></pattern>
  </defs>
- ${backdrop(room,p)}${dress(room,p)}
+ ${backdrop(room,p)}${themed(room,p)}${dress(room,p)}
  ${props.map((s,i)=>prop(s,p,i+chapter)).join('')}
  <rect width="900" height="536" fill="url(#grain)" opacity=".065" style="pointer-events:none"/>
  <rect width="900" height="536" fill="url(#vig)" style="pointer-events:none"/>
- <g class="marker" id="marker">${person(0,0,undefined,true)}</g>
+ <path id="walkpath" d="" fill="none" stroke="#ffe0a6" stroke-width="1.5" stroke-dasharray="3 7" opacity=".42" pointer-events="none"/>
+ <g class="exit" tabindex="0" role="button" aria-label="Sortie : changer de lieu" data-exit="" transform="translate(814 467)">
+ <title>Sortie : changer de lieu</title><rect class="exit-hit" x="-54" y="-35" width="108" height="70" rx="8"/><rect class="exit-ring" x="-32" y="-15" width="64" height="30" rx="4"/><text y="4" text-anchor="middle" fill="#dfebe1" font-size="10" font-family="monospace" letter-spacing="1.6" pointer-events="none">SORTIE</text></g>
+ <g class="marker" id="marker"><g class="walk-bob">${person(0,0,undefined,true)}</g></g>
  ${props.map((s,i)=>`<g tabindex="0" role="button" aria-label="${safe(s.label)}" class="hotspot ${found.includes(s.id)?'seen':''} ${i===selected?'selected':''}" data-index="${i}" transform="translate(${s.x+23} ${s.y-26})"><title>${safe(s.label)}</title><circle class="hit" r="55"/><path class="beam" d="M-10 15l-15 17"/><circle r="16" class="hotring"/><text class="hotnum" y="5" text-anchor="middle">${nums[i]}</text></g>`).join('')}
  <path d="M29 484v22h22m820-22v22h-22" fill="none" stroke="#eecc90" stroke-width="1.4" opacity=".64"/>
  <text x="44" y="480" fill="#f7d8a4" opacity=".8" font-family="monospace" font-size="12" letter-spacing="3">PLAN ${String(chapter+1).padStart(2,'0')}</text>

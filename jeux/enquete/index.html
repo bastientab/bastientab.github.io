@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161b20"><title>Les Dossiers dormants</title><link rel="stylesheet" href="detective.css"></head>
-<body><a class="skip" href="#app">Aller au jeu</a><header><a class="back" href="../">← Tous les jeux</a><span class="edition">ÉDITION 01 / CLERMONT</span><button id="audio" aria-pressed="false">Son désactivé</button></header>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161b20"><title>Les Dossiers dormants</title><link rel="stylesheet" href="detective.css"><link rel="stylesheet" href="cabinet.css"><link rel="stylesheet" href="action.css"></head>
+<body><a class="skip" href="#app">Aller au jeu</a><header><a class="back" href="../">← Tous les jeux</a><span class="edition">CLERMONT / SÉRIE INTÉGRALE</span><button id="audio" aria-pressed="false">Son désactivé</button></header>
 <main id="app">
 <div class="intro"><div class="overline"><i></i> Cabinet Lenoir <b>·</b> Enquêtes privées</div><h1>Les Dossiers <em>dormants</em></h1><p id="subtitle">Les gens oublient. Les objets, moins.</p></div>
 <div class="workspace">
@@ -8,9 +8,9 @@
 <div class="screenbar"><span id="current">DOSSIER 01</span><strong id="place"></strong><button id="map" class="minor">Lieux</button></div>
 <div id="world"></div>
 <div id="spotcaption" role="status"></div>
-<div id="worldnav" aria-label="Se déplacer"><button id="left" aria-label="Précédent">←</button><button id="inspect">Examiner <kbd>E</kbd></button><button id="right" aria-label="Suivant">→</button></div>
+<div id="worldnav" aria-label="Se déplacer"><button id="left" aria-label="Point précédent">←</button><button id="inspect">Examiner <kbd>E</kbd></button><button id="right" aria-label="Point suivant">→</button></div>
 </section>
-<aside aria-label="Carnet et dossiers" class="panel"><div class="eyebrow">01 / Au dossier</div><h2 id="casename"></h2><p id="brief"></p><div id="caseprogress"></div><div class="panel-actions"><button id="journal" class="accent">Ouvrir le carnet <span id="count"></span></button><button id="cases">Feuilleter les dossiers</button></div><div class="keys">Flèches / Q D pour se déplacer<br>E pour examiner · C pour le carnet</div></aside>
+<aside aria-label="Carnet et dossiers" class="panel"><div class="eyebrow">01 / Au dossier</div><h2 id="casename"></h2><p id="brief"></p><div id="caseprogress"></div><div class="panel-actions"><button id="journal" class="accent">Ouvrir le carnet <span id="count"></span></button><button id="cases">Feuilleter les dossiers</button><button id="thread">Tableau des liens</button><button id="cabinet">Retour au cabinet</button><button id="scan" hidden>Lampe : repérer un indice</button><button id="field" hidden>Mission de terrain</button><button id="continue" class="accent" hidden>Affaire suivante →</button></div><div class="keys">Flèches ou ZQSD pour marcher<br>E examiner · L lieux · C carnet</div></aside>
 </div>
 <footer>AVENTURE SOLO · AUCUN CHRONO <span id="save-status" role="status">Sauvegarde sur cet appareil</span></footer>
 </main>

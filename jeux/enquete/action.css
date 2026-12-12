@@ -1,0 +1,23 @@
+dialog.dd-action{width:min(900px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 26px);padding:17px 19px 14px;overflow:auto;background:#20292b;color:#f1ddbb;border:1px solid #736956;border-radius:9px;box-shadow:0 12px 88px #0e1316d9;font:15px/1.45 system-ui,sans-serif}
+.dd-action::backdrop{background:#121b1ee8}
+.dd-action [hidden]{display:none!important}
+.dd-action header{position:static;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0;padding:0 0 9px;border:none;background:none;min-height:auto}
+.dd-action h2,.dd-action h3{margin:0;color:#fae3b2;font:400 clamp(1.77rem,4vw,2.7rem)/.98 Georgia,serif;letter-spacing:-.04em}
+.dd-action .dda-kicker{font:650 .65rem/1.1 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#d9b17a;margin:0 0 6px}
+.dd-action .dda-description{color:#d8cab1;font-size:.86rem;margin:0 0 9px}
+.dd-action button{appearance:none;min-height:37px;display:inline-flex;align-items:center;justify-content:center;line-height:1.15;background:#303836;color:#fae7bc;border:1px solid #6f725f;border-radius:5px;font:650 .78rem/1.2 system-ui,sans-serif;padding:6px 11px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:normal}
+.dd-action button:focus-visible,.dd-action canvas:focus-visible{outline:2px solid #e8c486;outline-offset:2px}
+.dd-action button:disabled{opacity:.55;cursor:default}
+.dd-action .dda-close{font-size:1.24rem;line-height:1;color:#e3cda9;width:35px;padding:0;min-height:34px}
+.dd-action .dda-stage{position:relative;margin:0 auto;border:1px solid #647266;max-width:780px;background:#1f272a}
+.dd-action canvas{display:block;width:100%;height:auto;touch-action:none}
+.dd-action .dda-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;background:#182222ed;overflow:auto}
+.dd-action .dda-result p{max-width:540px;font-size:.85rem;color:#ddd2bc;margin:0}
+.dd-action .dda-result button,.dd-action .dda-near{background:#e2c482;color:#272d2a;border-color:#e4c389}
+.dd-action .dda-current{min-height:2em;padding:6px 0 3px;color:#e5ca9e;font-size:.85rem}
+.dd-action .dda-tools,.dd-action .dda-pad{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.dd-action .dda-pad button{min-width:40px;padding:4px;touch-action:none;font-size:1rem}
+.dd-action [aria-pressed=true]{border-color:#e3c78c;background:#554d3d}
+.dd-action .dda-options{margin:7px 0 0;padding:7px 0 0;border-top:1px solid #697061;display:flex;align-items:start;gap:7px;flex-wrap:wrap}
+.dd-action .dda-options p{font-size:.77rem;flex-basis:100%;margin:0;color:#dbccb0}
+@media(max-width:600px){dialog.dd-action{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);padding:11px 9px}.dd-action button{padding:5px 8px;min-height:43px}.dd-action .dda-tools,.dd-action .dda-pad{gap:4px}.dd-action .dda-pad button{min-width:38px}.dd-action .dda-result{gap:5px}.dd-action .dda-result h3{font-size:1.44rem}.dd-action .dda-result p{font-size:.75rem}.dd-action .dda-current,.dd-action .dda-description{font-size:.77rem}}
