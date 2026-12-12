@@ -1,0 +1,157 @@
+# [catégorie|question avec %|question inverse facultative|source facultative]
+# sujet|réponse|explication
+[sport|Quelle équipe remporte la Coupe du monde masculine de football en % ?||https://www.fifa.com/fr/tournaments/mens/worldcup]
+1930|Uruguay|À domicile, l’Uruguay bat l’Argentine en finale.
+1934|Italie|L’Italie s’impose à Rome contre la Tchécoslovaquie après prolongation.
+1938|Italie|En France, l’Italie conserve son titre en battant la Hongrie.
+1950|Uruguay|L’Uruguay devance le Brésil dans la phase de groupe finale ; le match décisif est resté célèbre comme le Maracanaço.
+1954|Allemagne de l’Ouest|L’Allemagne de l’Ouest remporte le « miracle de Berne » face à la Hongrie.
+1958|Brésil|Le Brésil bat la Suède en finale et Pelé, âgé de 17 ans, marque deux fois.
+1962|Brésil|Le Brésil bat la Tchécoslovaquie en finale au Chili et conserve son titre.
+1966|Angleterre|L’Angleterre l’emporte contre l’Allemagne de l’Ouest à Wembley après prolongation.
+1970|Brésil|Le Brésil bat l’Italie au Mexique pour son troisième titre.
+1974|Allemagne de l’Ouest|L’Allemagne de l’Ouest bat les Pays-Bas à Munich.
+1978|Argentine|L’Argentine remporte à domicile sa première Coupe du monde en battant les Pays-Bas.
+1982|Italie|L’Italie bat l’Allemagne de l’Ouest 3–1 au stade Santiago-Bernabéu.
+1986|Argentine|L’Argentine bat l’Allemagne de l’Ouest 3–2 avec Maradona dans son équipe.
+1990|Allemagne de l’Ouest|L’Allemagne de l’Ouest prend sa revanche sur l’Argentine, 1–0 à Rome.
+1994|Brésil|Le Brésil gagne aux tirs au but contre l’Italie à Pasadena.
+1998|France|La France remporte son premier titre en battant le Brésil 3–0.
+2002|Brésil|Le Brésil bat l’Allemagne 2–0 à Yokohama grâce à un doublé de Ronaldo.
+2006|Italie|L’Italie gagne aux tirs au but contre la France à Berlin.
+2010|Espagne|L’Espagne remporte son premier titre contre les Pays-Bas grâce à un but d’Iniesta en prolongation.
+2014|Allemagne|L’Allemagne bat l’Argentine en prolongation sur un but de Mario Götze.
+2018|France|La France bat la Croatie 4–2 à Moscou.
+2022|Argentine|L’Argentine bat la France aux tirs au but après un match nul 3–3.
+[sport|Quelle ville accueille les Jeux olympiques d’été de % ?||https://www.olympics.com/fr/olympic-games]
+1896|Athènes|Athènes accueille la première édition moderne.
+1900|Paris|Les Jeux se tiennent dans le cadre de l’Exposition universelle parisienne.
+1904|Saint-Louis|Saint-Louis, aux États-Unis, accueille les premiers Jeux organisés hors d’Europe.
+1908|Londres|Londres reçoit les Jeux prévus initialement à Rome.
+1912|Stockholm|La capitale suédoise accueille les Jeux de 1912.
+1920|Anvers|Anvers accueille les Jeux après la Première Guerre mondiale.
+1924|Paris|C’est la deuxième édition des Jeux d’été à Paris, après 1900.
+1928|Amsterdam|La flamme olympique brûle au stade d’Amsterdam.
+1932|Los Angeles|Los Angeles accueille les Jeux en pleine Grande Dépression.
+1936|Berlin|Jesse Owens remporte quatre médailles d’or lors des Jeux à Berlin.
+1948|Londres|Londres accueille la reprise des Jeux après la Seconde Guerre mondiale.
+1952|Helsinki|Helsinki est la première ville finlandaise hôte des Jeux d’été.
+1956|Melbourne|Melbourne accueille les Jeux, sauf les épreuves équestres organisées à Stockholm.
+1960|Rome|Rome accueille les Jeux et Abebe Bikila gagne le marathon pieds nus.
+1964|Tokyo|Tokyo devient la première ville asiatique hôte des Jeux d’été.
+1968|Mexico|Mexico accueille les premiers Jeux d’été en Amérique latine.
+1972|Munich|Les Jeux de la XXe Olympiade se tiennent à Munich, en Allemagne de l’Ouest.
+1976|Montréal|Montréal accueille la première édition estivale des Jeux au Canada.
+1980|Moscou|Les Jeux d’été de 1980 ont lieu à Moscou, en URSS.
+1984|Los Angeles|Los Angeles accueille les Jeux d’été une deuxième fois après 1932.
+1988|Séoul|Séoul reçoit les Jeux d’été de 1988, les premiers organisés en Corée du Sud.
+1992|Barcelone|C’est à Barcelone que joue la première « Dream Team » américaine de basket.
+1996|Atlanta|Atlanta accueille les Jeux du centenaire des Jeux olympiques modernes.
+2000|Sydney|Sydney est la deuxième ville australienne hôte après Melbourne.
+2004|Athènes|Athènes accueille de nouveau les Jeux d’été, 108 ans après 1896.
+2008|Pékin|Pékin accueille pour la première fois les Jeux olympiques d’été en Chine.
+2012|Londres|Londres devient la première ville à recevoir trois fois les Jeux d’été.
+2016|Rio de Janeiro|Rio accueille les premiers Jeux olympiques d’été en Amérique du Sud.
+2020|Tokyo|L’édition Tokyo 2020 garde ce millésime mais est disputée en 2021 à cause de la pandémie.
+2024|Paris|Paris accueille les Jeux d’été pour la troisième fois, après 1900 et 1924.
+[films|Qui a réalisé « % » ?|Lequel de ces films a été réalisé par % ?|]
+Pulp Fiction|Quentin Tarantino|Tarantino réalise « Pulp Fiction », Palme d’or au Festival de Cannes 1994.
+Inception|Christopher Nolan|Christopher Nolan écrit et réalise ce film sorti en 2010.
+Interstellar|Christopher Nolan|Christopher Nolan réalise le film, coécrit avec son frère Jonathan.
+Psychose|Alfred Hitchcock|Alfred Hitchcock réalise ce film sorti en 1960, d’après le roman de Robert Bloch.
+2001, l’Odyssée de l’espace|Stanley Kubrick|Kubrick réalise ce film dont le scénario est écrit avec Arthur C. Clarke.
+Le Fabuleux Destin d’Amélie Poulain|Jean-Pierre Jeunet|« Le Fabuleux Destin d’Amélie Poulain », avec Audrey Tautou, est réalisé par Jean-Pierre Jeunet.
+La Haine|Mathieu Kassovitz|Kassovitz reçoit le prix de la mise en scène à Cannes pour « La Haine ».
+Le Parrain|Francis Ford Coppola|Coppola réalise l’adaptation du roman de Mario Puzo, avec Marlon Brando.
+Alien, le huitième passager|Ridley Scott|Ridley Scott réalise le premier « Alien », sorti en 1979.
+Retour vers le futur|Robert Zemeckis|Zemeckis réalise le film et le coécrit avec Bob Gale.
+La Ligne verte|Frank Darabont|Darabont réalise le film d’après un roman de Stephen King.
+Le Voyage de Chihiro|Hayao Miyazaki|Miyazaki écrit et réalise ce long métrage du studio Ghibli, sorti au Japon en 2001.
+Les Affranchis|Martin Scorsese|Scorsese réalise ce film adapté de « Wiseguy » de Nicholas Pileggi.
+E.T. l’extra-terrestre|Steven Spielberg|Spielberg réalise le film sorti en 1982, écrit par Melissa Mathison.
+Le Roi et l’Oiseau|Paul Grimault|Paul Grimault réalise ce film d’animation avec un scénario écrit avec Jacques Prévert.
+Le Tombeau des lucioles|Isao Takahata|Takahata réalise cette adaptation de la nouvelle d’Akiyuki Nosaka.
+Whiplash|Damien Chazelle|Damien Chazelle réalise ce film de 2014 autour d’un jeune batteur de jazz.
+La Grande Vadrouille|Gérard Oury|Gérard Oury dirige Bourvil et Louis de Funès dans ce film sorti en 1966.
+[films|Dans « % », quel compositeur signe la musique originale ?||]
+Le Seigneur des anneaux : La Communauté de l’anneau|Howard Shore|Howard Shore compose la musique de la trilogie de Peter Jackson.
+Interstellar|Hans Zimmer|L’orgue tient une place centrale dans la musique composée par Hans Zimmer.
+Les Dents de la mer|John Williams|Le thème le plus célèbre de John Williams repose sur deux notes alternées.
+Le Bon, la Brute et le Truand|Ennio Morricone|La musique d’Ennio Morricone imite notamment un cri de coyote.
+Edward aux mains d’argent|Danny Elfman|Danny Elfman est un collaborateur fréquent du réalisateur Tim Burton.
+Le Fabuleux Destin d’Amélie Poulain|Yann Tiersen|Yann Tiersen signe la bande originale, qui reprend aussi des morceaux de ses albums.
+Les Choristes|Bruno Coulais|Bruno Coulais compose les pièces chorales du film de Christophe Barratier.
+Titanic|James Horner|James Horner écrit la partition et compose aussi « My Heart Will Go On » avec le parolier Will Jennings.
+[musique|Quel artiste ou groupe a sorti l’album « % » ?|Quel album a été publié par % ?|]
+Random Access Memories|Daft Punk|L’album de Daft Punk paru en 2013 contient notamment « Get Lucky » et « Instant Crush ».
+Discovery|Daft Punk|Daft Punk publie « Discovery » en 2001 ; on y trouve « One More Time ».
+Thriller|Michael Jackson|L’album produit avec Quincy Jones paraît en 1982.
+Abbey Road|The Beatles|La pochette représente les quatre Beatles sur un passage piéton de la rue londonienne.
+A Night at the Opera|Queen|Le quatrième album studio de Queen contient « Bohemian Rhapsody ».
+Nevermind|Nirvana|L’album de 1991 s’ouvre sur « Smells Like Teen Spirit ».
+Back to Black|Amy Winehouse|L’album d’Amy Winehouse paraît en 2006 et contient « Rehab ».
+Hybrid Theory|Linkin Park|« Hybrid Theory », sorti en 2000, contient notamment « In the End ».
+OK Computer|Radiohead|L’album de Radiohead sort en 1997 et contient « Paranoid Android ».
+21|Adele|Le deuxième album studio d’Adele contient « Someone Like You ».
+Racine carrée|Stromae|Ce deuxième album de Stromae, paru en 2013, contient « Formidable » et « Papaoutai ».
+La fête est finie|Orelsan|L’album d’Orelsan sorti en 2017 contient « Basique ».
+Ipséité|Damso|L’album de Damso paru en 2017 contient notamment « Macarena ».
+Deux frères|PNL|Les deux frères Ademo et N.O.S. publient cet album en 2019.
+Lithopédion|Damso|Damso publie « Lithopédion » en 2018, après « Ipséité ».
+Future Nostalgia|Dua Lipa|L’album sorti en 2020 contient « Don’t Start Now » et « Levitating ».
+Blurryface|Twenty One Pilots|Le duo sort « Blurryface » en 2015, avec « Stressed Out » et « Ride ».
+Night Visions|Imagine Dragons|Le premier album studio d’Imagine Dragons contient « Radioactive ».
+A Rush of Blood to the Head|Coldplay|Coldplay sort cet album en 2002, avec « The Scientist » et « Clocks ».
+L’Autre…|Mylène Farmer|« L’Autre… », publié en 1991, contient « Désenchantée ».
+Mélo|Tiakola|Tiakola publie « Mélo » en 2022, avec notamment « Si j’savais » et « Meuda ».
+Destin|Ninho|L’album de Ninho paraît en 2019 et contient notamment « La vie qu’on mène ».
+L’École du micro d’argent|IAM|Le troisième album studio d’IAM sort en 1997 et contient « Petit frère ».
+[series|Où se déroule principalement la série « % » ?||]
+The Office (version américaine)|Scranton|La succursale de Dunder Mifflin où travaille Michael Scott est située à Scranton, en Pennsylvanie.
+Parks and Recreation|Pawnee|La série suit les employés municipaux d’une ville fictive de l’Indiana.
+Breaking Bad|Albuquerque|La série est située à Albuquerque, au Nouveau-Mexique, où elle est aussi tournée en grande partie.
+Buffy contre les vampires|Sunnydale|La ville fictive de Sunnydale est construite au-dessus de la « Bouche de l’Enfer ».
+Les Simpson|Springfield|L’État dans lequel se trouve leur Springfield est un gag récurrent et reste volontairement ambigu.
+How I Met Your Mother|New York|Les personnages fréquentent notamment le bar MacLaren’s Pub à New York.
+The Wire|Baltimore|Les cinq saisons explorent des institutions et milieux différents de Baltimore.
+Gilmore Girls|Stars Hollow|La ville de Stars Hollow est fictive et située dans le Connecticut.
+Friends|New York|Les amis vivent à New York, notamment dans le quartier de Greenwich Village.
+[pop|Quel constructeur lance la console % ?||]
+Game Boy|Nintendo|La Game Boy sort au Japon en 1989.
+Mega Drive|Sega|La Mega Drive est commercialisée aussi sous le nom Genesis, notamment en Amérique du Nord.
+PlayStation 2|Sony|La PlayStation 2 est lancée en 2000.
+Xbox 360|Microsoft|La Xbox 360 est lancée à partir de 2005.
+Dreamcast|Sega|La Dreamcast est la dernière console de salon développée par Sega.
+Saturn|Sega|La Saturn arrive au Japon en 1994 avant son lancement occidental.
+Super Nintendo|Nintendo|La Super Nintendo correspond à la Super Famicom sur le marché japonais.
+PlayStation Portable|Sony|La PSP est la première console portable de Sony, lancée au Japon en 2004.
+Xbox One|Microsoft|La Xbox One est la console de salon Microsoft lancée en 2013.
+Wii|Nintendo|La Wii de Nintendo présente le contrôleur à détection de mouvement Wii Remote.
+[arts|Qui a écrit « % » ?|Lequel de ces livres est de % ?|]
+Madame Bovary|Gustave Flaubert|Le roman suit Emma Bovary, mariée au médecin Charles Bovary.
+Le Comte de Monte-Cristo|Alexandre Dumas|Edmond Dantès est le héros de ce roman d’Alexandre Dumas, publié d’abord en feuilleton.
+Germinal|Émile Zola|Ce roman des Rougon-Macquart décrit une grève de mineurs, avec Étienne Lantier.
+Les Trois Mousquetaires|Alexandre Dumas|D’Artagnan rencontre Athos, Porthos et Aramis dans le récit.
+Le Rouge et le Noir|Stendhal|Le roman de Stendhal a pour héros Julien Sorel.
+Vingt Mille Lieues sous les mers|Jules Verne|Aronnax embarque à bord du Nautilus, commandé par le capitaine Nemo.
+L’Écume des jours|Boris Vian|La maladie de Chloé se manifeste par un nénuphar dans son poumon.
+À la recherche du temps perdu|Marcel Proust|La madeleine trempée dans le thé est le passage le plus cité du cycle de Proust.
+Le Père Goriot|Honoré de Balzac|Le roman appartient à la Comédie humaine et met notamment en scène Eugène de Rastignac.
+Notre-Dame de Paris|Victor Hugo|Esmeralda, Quasimodo et Frollo se croisent autour de la cathédrale dans ce roman.
+Candide|Voltaire|Voltaire utilise ce conte philosophique pour interroger l’optimisme de Pangloss.
+Les Fleurs du mal|Charles Baudelaire|Le recueil de Baudelaire paraît en 1857 et certains poèmes sont condamnés la même année.
+1984|George Orwell|Winston Smith travaille pour le régime de Big Brother avant de tenter de s’y opposer.
+Orgueil et Préjugés|Jane Austen|Elizabeth Bennet et Mr Darcy sont les principaux personnages du roman.
+Frankenstein|Mary Shelley|Victor Frankenstein est le créateur de la créature, pas son nom.
+Dracula|Bram Stoker|Le roman de Bram Stoker est composé de journaux, lettres et autres documents fictifs.
+[arts|Qui a peint « % » ?|Quelle œuvre est due à % ?|]
+La Liberté guidant le peuple|Eugène Delacroix|Delacroix s’inspire des Trois Glorieuses, la révolution française de juillet 1830.
+Guernica|Pablo Picasso|Picasso réalise le tableau pour le pavillon espagnol de l’Exposition internationale de Paris de 1937.
+La Persistance de la mémoire|Salvador Dalí|Le tableau de Dalí est connu pour ses montres molles.
+Impression, soleil levant|Claude Monet|Le titre du tableau a contribué à donner son nom à l’impressionnisme.
+Le Cri|Edvard Munch|Munch a réalisé plusieurs versions du motif, dont celle de 1893.
+La Jeune Fille à la perle|Johannes Vermeer|Cette œuvre de Vermeer est conservée au Mauritshuis à La Haye.
+La Cène|Léonard de Vinci|La peinture murale est réalisée pour le réfectoire de Santa Maria delle Grazie à Milan.
+Les Ménines|Diego Vélasquez|Le peintre se représente lui-même à gauche de cette scène de cour.
+Le Baiser (1907–1908)|Gustav Klimt|Cette toile de Klimt utilise la feuille d’or et est exposée au Belvédère, à Vienne.
+Les Tournesols, série d’Arles|Vincent van Gogh|Van Gogh peint ces versions de ses tournesols à Arles en 1888 et 1889.

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161b20"><title>Les Dossiers dormants</title><link rel="stylesheet" href="detective.css"></head>
+<body><a class="skip" href="#app">Aller au jeu</a><header><a class="back" href="../">← Tous les jeux</a><span class="edition">ÉDITION 01 / CLERMONT</span><button id="audio" aria-pressed="false">Son désactivé</button></header>
+<main id="app">
+<div class="intro"><div class="overline"><i></i> Cabinet Lenoir <b>·</b> Enquêtes privées</div><h1>Les Dossiers <em>dormants</em></h1><p id="subtitle">Les gens oublient. Les objets, moins.</p></div>
+<div class="workspace">
+<section class="screen" aria-label="Scène d’enquête">
+<div class="screenbar"><span id="current">DOSSIER 01</span><strong id="place"></strong><button id="map" class="minor">Lieux</button></div>
+<div id="world"></div>
+<div id="spotcaption" role="status"></div>
+<div id="worldnav" aria-label="Se déplacer"><button id="left" aria-label="Précédent">←</button><button id="inspect">Examiner <kbd>E</kbd></button><button id="right" aria-label="Suivant">→</button></div>
+</section>
+<aside aria-label="Carnet et dossiers" class="panel"><div class="eyebrow">01 / Au dossier</div><h2 id="casename"></h2><p id="brief"></p><div id="caseprogress"></div><div class="panel-actions"><button id="journal" class="accent">Ouvrir le carnet <span id="count"></span></button><button id="cases">Feuilleter les dossiers</button></div><div class="keys">Flèches / Q D pour se déplacer<br>E pour examiner · C pour le carnet</div></aside>
+</div>
+<footer>AVENTURE SOLO · AUCUN CHRONO <span id="save-status" role="status">Sauvegarde sur cet appareil</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button id="close" aria-label="Fermer">×</button><div id="dialog-body"></div></div></dialog>
+<noscript>Active JavaScript pour jouer.</noscript><script type="module" src="detective.js"></script></body></html>

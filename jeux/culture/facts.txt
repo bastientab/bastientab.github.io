@@ -1,0 +1,145 @@
+# category|question|bonne réponse|mauvaise 1|mauvaise 2|mauvaise 3|explication
+[histoire]
+Dans quelle ville les États généraux de 1789 se réunissent-ils ?|Versailles|Paris|Reims|Orléans|Louis XVI convoque les trois ordres à Versailles, où les États généraux s’ouvrent le 5 mai 1789.
+Quel événement ouvre conventionnellement la Préhistoire au sens de l’histoire humaine ?|L’apparition des premiers humains|L’apparition de l’écriture|La domestication du blé|La disparition des dinosaures non aviens|La Préhistoire désigne la période avant les témoignages écrits ; elle commence, selon la convention adoptée, avec les premiers représentants de l’humanité.
+Quel royaume Élisabeth Iʳᵉ gouvernait-elle ?|L’Angleterre|L’Écosse|L’Espagne|Le Portugal|Dernière souveraine Tudor, elle règne sur l’Angleterre et l’Irlande de 1558 à 1603.
+Quel empire a construit le Colisée ?|L’Empire romain|L’Empire byzantin|L’Empire perse|L’Empire carthaginois|L’amphithéâtre est construit à Rome sous les empereurs de la dynastie flavienne.
+Qui est le premier président de la Ve République française ?|Charles de Gaulle|René Coty|Georges Pompidou|Vincent Auriol|Élu en décembre 1958, Charles de Gaulle prend ses fonctions en janvier 1959. René Coty était le dernier président de la IVe République.
+Aux Invalides à Paris, quel ancien empereur est inhumé sous le Dôme ?|Napoléon Ier|Napoléon III|Charlemagne|François Ier|Les cendres de Napoléon Ier sont ramenées de Sainte-Hélène en 1840 ; son tombeau se trouve sous le Dôme des Invalides.
+Quel pays est né de l’indépendance des treize colonies britanniques d’Amérique du Nord ?|Les États-Unis|Le Canada|Le Mexique|Le Brésil|Les treize colonies déclarent leur indépendance en 1776, reconnue par le traité de Paris en 1783.
+Qui rédige le « J’accuse… ! » publié dans L’Aurore en 1898 ?|Émile Zola|Victor Hugo|Jean Jaurès|Anatole France|Émile Zola adresse une lettre ouverte au président de la République pendant l’affaire Dreyfus.
+Quel peuple les dirigeants de l’Empire inca gouvernaient-ils depuis Cuzco ?|Les Incas|Les Aztèques|Les Mayas|Les Olmèques|Cuzco, dans l’actuel Pérou, est le centre politique de l’Empire inca.
+À quelle civilisation doit-on la grande pyramide de Khéops ?|L’Égypte antique|L’Empire romain|La Grèce classique|L’Empire assyrien|La pyramide de Gizeh est construite sous Khéops, pharaon de la IVe dynastie.
+Quel navigateur et son équipage atteignent l’Inde en 1498 en contournant l’Afrique ?|Vasco de Gama|Christophe Colomb|Amerigo Vespucci|Francis Drake|Vasco de Gama gagne Calicut par le cap de Bonne-Espérance, établissant une route maritime portugaise vers l’Inde.
+Quel événement provoque l’abolition de la monarchie française en septembre 1792 ?|Un vote de la Convention|Le congrès de Vienne|La paix d’Amiens|Le sacre de Napoléon|La Convention abolit la royauté le 21 septembre 1792 : la Première République lui succède.
+Quel accord met officiellement fin à l’état de guerre entre l’Allemagne et les principales puissances alliées après 1918 ?|Le traité de Versailles|Le traité de Maastricht|L’armistice de Rethondes|Le traité de Rome|Le traité de Versailles est signé en 1919. L’armistice du 11 novembre 1918 avait arrêté les combats, sans régler la paix.
+Qui était le chef de la première expédition qui a tenté le tour du monde et dont un navire est revenu en 1522 ?|Fernand de Magellan|Jacques Cartier|James Cook|Vasco de Gama|Magellan dirige le départ en 1519, mais meurt en route ; Juan Sebastián Elcano ramène la Victoria.
+Sous quel nom connaît-on généralement le site du royaume khmer autour du temple d’Angkor Vat ?|Angkor|Machu Picchu|Pétra|Teotihuacan|Angkor, dans l’actuel Cambodge, fut le centre de l’Empire khmer ; Angkor Vat est l’un de ses temples.
+[geographie]
+Quel détroit sépare l’Espagne et le Maroc ?|Gibraltar|Bosphore|Béring|Malacca|Le détroit de Gibraltar relie la Méditerranée et l’Atlantique.
+Quel fleuve traverse Budapest ?|Le Danube|Le Rhin|L’Elbe|La Vistule|Budapest s’étend des deux côtés du Danube, avec notamment Buda à l’ouest et Pest à l’est.
+Dans quel massif se trouve le mont Blanc ?|Les Alpes|Les Pyrénées|Le Jura|Les Vosges|Le mont Blanc domine le massif alpin qui porte son nom, à la frontière franco-italienne.
+Quelle chaîne de montagnes suit l’ouest de l’Amérique du Sud ?|Les Andes|Les Appalaches|Les Carpates|L’Oural|Les Andes longent la façade pacifique de l’Amérique du Sud sur plusieurs milliers de kilomètres.
+Quel canal relie l’Atlantique au Pacifique en Amérique centrale ?|Le canal de Panama|Le canal de Suez|Le canal de Corinthe|Le canal du Midi|Le canal traverse l’isthme de Panama. Suez relie la Méditerranée à la mer Rouge.
+Quelle île est la plus vaste de la Méditerranée ?|La Sicile|La Sardaigne|Chypre|La Corse|La Sicile, au sud de l’Italie continentale, est plus étendue que ces trois autres îles.
+Quel océan longe la côte ouest du Pérou ?|Le Pacifique|L’Atlantique|L’Indien|L’Arctique|Le littoral péruvien donne sur le Pacifique, à l’ouest des Andes.
+Sur quel continent se trouve le désert du Namib ?|L’Afrique|L’Asie|L’Océanie|L’Amérique du Sud|Le Namib est un désert côtier de la façade atlantique de l’Afrique australe.
+Quel fleuve traverse Nevers ?|La Loire|Le Rhône|La Garonne|La Seine|Nevers est sur la Loire, près du confluent de la Loire et de la Nièvre.
+Quelle ville se trouve au confluent du Rhône et de la Saône ?|Lyon|Dijon|Grenoble|Avignon|Les deux cours d’eau se rejoignent au sud de la presqu’île lyonnaise, dans le quartier de la Confluence.
+[sciences]
+Quel gaz représente la plus grande part de l’air sec terrestre ?|Le diazote|Le dioxygène|L’argon|Le dioxyde de carbone|Le diazote représente environ 78 % de l’air sec. Le dioxygène représente environ 21 %.
+Quel astre est au centre du Système solaire ?|Le Soleil|La Terre|Jupiter|La Lune|Le Soleil concentre l’essentiel de la masse du Système solaire et joue le rôle central dans le mouvement des planètes.
+Que mesure une année-lumière ?|Une distance|Une durée|Une masse|Une luminosité|Une année-lumière est la distance que la lumière parcourt dans le vide en un an.
+Que voit-on généralement d’abord lors d’un orage, éclair et tonnerre émis ensemble ?|L’éclair|Le tonnerre|Les deux toujours en même temps|Ni l’un ni l’autre|La lumière se propage beaucoup plus vite que le son dans l’air.
+Quelle est l’unité légale de la fréquence dans le SI ?|Le hertz|Le joule|Le watt|Le tesla|Un hertz représente un cycle par seconde.
+Quel organite fournit une grande partie de l’ATP dans une cellule animale en respiration aérobie ?|La mitochondrie|Le ribosome|Le lysosome|L’appareil de Golgi|Les mitochondries abritent la chaîne respiratoire et la phosphorylation oxydative.
+Quelle planète est célèbre pour son système d’anneaux particulièrement visible ?|Saturne|Mars|Mercure|Vénus|D’autres planètes géantes ont des anneaux, mais ceux de Saturne sont de loin les plus faciles à observer.
+Quel changement d’état fait passer directement d’un solide à un gaz ?|La sublimation|La fusion|La condensation|La solidification|La glace carbonique est un exemple : elle se sublime à pression atmosphérique sans former de flaque.
+Dans le vide, qu’arrive-t-il à une plume et une bille lâchées en même temps de la même hauteur ?|Elles tombent ensemble|La bille tombe toujours avant|La plume tombe toujours avant|La plume reste immobile|Sans résistance de l’air, les deux corps ont la même accélération gravitationnelle au même endroit.
+Laquelle de ces sources produit une onde qui peut traverser le vide ?|Une lampe|Une cloche qu’on fait sonner|Une enceinte qui vibre|Un diapason acoustique|La lumière est une onde électromagnétique. Le son a besoin d’un milieu matériel.
+Quel gaz est consommé par les plantes lors de la fixation du carbone par photosynthèse ?|Le dioxyde de carbone|L’hélium|Le méthane|L’argon|La plante incorpore le carbone du CO₂ à des molécules organiques.
+En chimie, que signifie un pH de 3 à température ordinaire ?|La solution est acide|La solution est neutre|La solution est basique|La solution est nécessairement pure|Sur l’échelle usuelle en eau, un pH inférieur à 7 à 25 °C correspond à une solution acide.
+Combien de chromosomes possèdent habituellement les cellules somatiques humaines nucléées ?|46|23|44|48|Ils sont répartis en 23 paires. Les gamètes n’en contiennent normalement que 23.
+Quelle particule porte une charge électrique négative dans un atome ?|L’électron|Le proton|Le neutron|Le photon|Le proton est chargé positivement. Le neutron et le photon sont électriquement neutres.
+Quel instrument mesure la pression atmosphérique ?|Le baromètre|L’anémomètre|L’hygromètre|Le pluviomètre|Le baromètre mesure la pression ; l’anémomètre la vitesse du vent.
+Quel liquide du corps est pompé par le cœur ?|Le sang|La lymphe|La salive|La bile|Le cœur propulse le sang dans les circulations pulmonaire et générale.
+Quel phénomène explique souvent un mirage sur une route chaude ?|La réfraction de la lumière|La rotation de la Terre|La diffusion du son|L’induction magnétique|L’indice de réfraction varie avec la température de l’air, ce qui dévie la lumière et peut donner l’illusion d’un reflet.
+Quel mécanisme ré-unit les deux gamètes lors de la reproduction sexuée ?|La fécondation|La méiose|La mitose|La germination|La fécondation rassemble les contributions génétiques de deux gamètes dans un zygote.
+Quelles sont les trois couches principales d’un modèle simple de la Terre ?|Croûte, manteau, noyau|Croûte, troposphère, magma|Noyau, stratosphère, manteau|Lave, océan, continents|Ce découpage repose sur la composition ; on peut aussi distinguer des couches à partir de leur comportement mécanique.
+[maths]
+Qu’est-ce qu’un nombre premier ?|Un entier supérieur à 1 divisible seulement par 1 et lui-même|Un entier qui ne se termine pas par 0|Un entier impair sans exception|Un entier qui divise tous les autres|2 est le seul premier pair ; 1 n’est pas premier.
+Combien vaut 0 factorielle ?|1|0|Elle n’est pas définie|∞|0! est le produit vide, égal à 1. Il existe une seule façon d’ordonner zéro objet.
+Que conserve une translation du plan ?|Les longueurs et les angles|Seulement les angles|Seulement les longueurs horizontales|Ni les longueurs ni les angles|Une translation déplace tous les points du même vecteur : c’est une isométrie.
+Quand dit-on qu’une fonction est paire ?|Quand f(−x) = f(x) sur un domaine symétrique|Quand f(−x) = −f(x)|Quand f(x) est un nombre pair|Quand f(0) = 2|Sa courbe est symétrique par rapport à l’axe des ordonnées.
+Quel nombre est irrationnel ?|√2|0,125|−7|22/7|√2 n’est pas quotient de deux entiers. 22/7 est une approximation rationnelle de π.
+Dans un triangle rectangle, comment s’appelle le plus long côté ?|L’hypoténuse|La bissectrice|La médiane|Le rayon|L’hypoténuse est le côté opposé à l’angle droit.
+Combien de degrés totalisent les angles intérieurs d’un triangle dans le plan euclidien ?|180|90|270|360|On peut translater les trois angles le long d’une droite : ils forment un angle plat.
+[films]
+Qui joue Jack dans « Titanic » de James Cameron ?|Leonardo DiCaprio|Brad Pitt|Tobey Maguire|Orlando Bloom|Leonardo DiCaprio interprète Jack Dawson, tandis que Kate Winslet joue Rose.
+Quel studio a réalisé le premier « Toy Story » ?|Pixar|DreamWorks|Illumination|Ghibli|« Toy Story », sorti en 1995, est le premier long métrage réalisé par Pixar.
+Quel réalisateur est associé à « Le Voyage de Chihiro » ?|Hayao Miyazaki|Makoto Shinkai|Satoshi Kon|Mamoru Hosoda|Miyazaki réalise le film au studio Ghibli ; le film reçoit l’Oscar du meilleur film d’animation en 2003.
+Comment s’appelle la voiture qui voyage dans le temps dans « Retour vers le futur » ?|Une DeLorean|Une Mustang|Une Corvette|Une Lamborghini Diablo|Doc Brown transforme une DeLorean DMC-12 en machine à voyager dans le temps.
+Qui joue Neo dans « Matrix » ?|Keanu Reeves|Laurence Fishburne|Hugo Weaving|Will Smith|Keanu Reeves joue Neo. Laurence Fishburne joue Morpheus et Hugo Weaving l’agent Smith.
+Quel personnage répète « Mon précieux » dans « Le Seigneur des anneaux » ?|Gollum|Gimli|Saroumane|Boromir|Gollum est obsédé par l’Anneau unique, qu’il nomme notamment son « précieux ».
+Quel film sud-coréen de Bong Joon-ho a remporté l’Oscar du meilleur film en 2020 ?|Parasite|Old Boy|Dernier Train pour Busan|Mademoiselle|« Parasite » remporte aussi la Palme d’or en 2019 avant son sacre aux Oscars.
+Qui a réalisé « Les Dents de la mer » ?|Steven Spielberg|George Lucas|Brian De Palma|Francis Ford Coppola|Le film de Spielberg sort en 1975 ; sa musique est signée John Williams.
+Quel personnage Tom Hanks incarne-t-il dans « Forrest Gump » ?|Forrest Gump|Lieutenant Dan|Bubba|Jenny Curran|Tom Hanks interprète le personnage-titre et gagne un Oscar pour ce rôle.
+Dans « Le Roi lion » de 1994, qui est le père de Simba ?|Mufasa|Scar|Zazu|Rafiki|Mufasa est le roi au début du film. Scar est son frère et l’oncle de Simba.
+Quel est le nom du lion dans « Le Monde de Narnia » ?|Aslan|Simba|Kovu|Alex|Aslan est le lion central de la saga littéraire de C. S. Lewis et de ses adaptations.
+Dans le premier « Jurassic Park », de quoi les scientifiques retirent-ils notamment le sang nécessaire à leur projet ?|D’un moustique dans l’ambre|D’un os encore vivant|D’une météorite|D’une feuille fossilisée|Le film imagine que des moustiques conservés dans l’ambre contiennent des traces de sang de dinosaures.
+Quel réalisateur signe « Le Cinquième Élément » ?|Luc Besson|Jean-Pierre Jeunet|Mathieu Kassovitz|Jean-Jacques Annaud|Le film de Besson sort en 1997, avec Bruce Willis, Milla Jovovich et Gary Oldman.
+[series]
+Dans « Breaking Bad », quel est le métier de Walter White au début ?|Professeur de chimie|Avocat|Détective privé|Journaliste|Walter White enseigne la chimie au lycée, avant que son diagnostic ne déclenche les événements de la série.
+Quel café fréquentent les personnages de « Friends » ?|Central Perk|Luke’s Diner|Café Nervosa|MacLaren’s Pub|Le Central Perk est le café au canapé orange, tenu notamment par Gunther.
+Comment s’appelle la ville des Simpson ?|Springfield|South Park|Quahog|Shelbyville|Le nom Springfield existe dans plusieurs États américains ; la série joue avec l’ambiguïté.
+Dans « Stranger Things », quelle ville fictive sert de décor principal ?|Hawkins|Riverdale|Sunnydale|Smallville|Hawkins est située dans l’Indiana et abrite le laboratoire lié au Monde à l’envers.
+Quelle famille a pour devise « L’hiver vient » dans « Game of Thrones » ?|Les Stark|Les Lannister|Les Targaryen|Les Baratheon|Les Stark règnent sur le Nord depuis Winterfell.
+Dans « The Office » version américaine, qui est le directeur régional au début ?|Michael Scott|Jim Halpert|Dwight Schrute|David Wallace|Michael Scott dirige la branche de Scranton de Dunder Mifflin au début de la série.
+Sous quel pseudonyme le protagoniste engage-t-il les membres du premier braquage dans « La casa de papel » ?|Le Professeur|Berlin|Palermo|Rio|Le Professeur coordonne le plan depuis l’extérieur ; les autres membres prennent des noms de villes.
+Quel détective de fiction habite au 221B Baker Street ?|Sherlock Holmes|Hercule Poirot|Columbo|Adrian Monk|Arthur Conan Doyle attribue cette adresse à Sherlock Holmes et au docteur Watson.
+[musique]
+Quels sont les deux membres de Daft Punk ?|Thomas Bangalter et Guy-Manuel de Homem-Christo|Justice et Kavinsky|Jean-Michel Jarre et Cerrone|Pedro Winter et SebastiAn|Les deux Français forment Daft Punk en 1993, après avoir joué ensemble dans Darlin’.
+Quel groupe interprète « Bohemian Rhapsody » ?|Queen|The Beatles|Pink Floyd|The Rolling Stones|La chanson écrite par Freddie Mercury figure sur « A Night at the Opera ».
+Qui chante « Papaoutai » ?|Stromae|Orelsan|Soprano|Black M|« Papaoutai » fait partie de « Racine carrée », l’album de Stromae paru en 2013.
+Quel instrument possède typiquement 88 touches ?|Un piano moderne|Une guitare|Un saxophone alto|Un violoncelle|Le piano moderne standard couvre 88 touches, soit un peu plus de sept octaves.
+Quel auteur-compositeur interprète « Ne me quitte pas » dans sa version originale ?|Jacques Brel|Charles Aznavour|Léo Ferré|Serge Gainsbourg|Brel interprète la chanson en 1959. De nombreux artistes l’ont reprise depuis.
+Quel groupe a sorti l’album « The Dark Side of the Moon » ?|Pink Floyd|Led Zeppelin|Fleetwood Mac|The Who|L’album de Pink Floyd paraît en 1973 et porte sur sa pochette le célèbre prisme.
+Dans quel groupe Michael Jackson chantait-il avec ses frères ?|The Jackson 5|The Temptations|The Supremes|Earth, Wind & Fire|Les Jackson 5 réunissent Jackie, Tito, Jermaine, Marlon et Michael.
+Quelle chanteuse interprète « Rolling in the Deep » ?|Adele|Dua Lipa|Amy Winehouse|Beyoncé|« Rolling in the Deep » ouvre l’album « 21 » d’Adele.
+Qui a composé les concertos des « Quatre Saisons » ?|Antonio Vivaldi|Johann Sebastian Bach|Frédéric Chopin|Claude Debussy|Vivaldi associe chaque concerto pour violon à une saison.
+Quel groupe chante « Viva la Vida » ?|Coldplay|Imagine Dragons|Twenty One Pilots|Muse|La chanson est la deuxième partie du titre de l’album « Viva la Vida or Death and All His Friends », paru en 2008.
+[sport]
+Que veut dire « love » au tennis lorsqu’on annonce « fifteen–love » ?|Zéro|Égalité|Avantage|Balle de set|Au tennis, « love » signifie zéro : le score correspond à 15–0.
+Sur quelle surface joue-t-on le tournoi de Roland-Garros ?|Terre battue|Gazon|Dur extérieur|Moquette|Le tournoi parisien est le seul des quatre Grands Chelems joué sur terre battue.
+Quelle distance court-on lors d’un marathon officiel ?|42,195 km|40 km|41,195 km|45 km|La distance officielle correspond à 42 km et 195 m.
+Combien d’anneaux a le symbole olympique ?|Cinq|Quatre|Six|Sept|Les cinq anneaux constituent le symbole olympique, dessiné à l’origine par Pierre de Coubertin.
+Quel joueur de football est surnommé « La Pulga » ?|Lionel Messi|Cristiano Ronaldo|Kylian Mbappé|Neymar|Le surnom signifie « la puce » en espagnol et fait référence à la petite taille et à l’agilité de Messi.
+Combien de points vaut un essai au rugby à XV avant transformation ?|Cinq|Trois|Six|Sept|L’essai vaut cinq points ; la transformation réussie en ajoute deux.
+En NBA, combien de joueurs d’une même équipe sont sur le terrain ?|Cinq|Quatre|Six|Sept|Le basket se joue habituellement à cinq par équipe sur le terrain, même si les effectifs sont plus larges.
+Quel maillot distingue le leader du classement général du Tour de France ?|Le jaune|Le vert|Le blanc|Le blanc à pois rouges|Le vert correspond au classement par points, les pois à la montagne et le blanc au meilleur jeune.
+Qui a remporté le simple masculin à Wimbledon en 2008 contre Roger Federer ?|Rafael Nadal|Andy Murray|Novak Djokovic|Andy Roddick|Nadal gagne la finale en cinq sets, après avoir perdu les deux finales précédentes contre Federer.
+Quelle équipe nationale était championne du monde masculine de football en 1986 ?|L’Argentine|Le Brésil|L’Italie|L’Allemagne de l’Ouest|L’Argentine de Diego Maradona bat l’Allemagne de l’Ouest 3–2 en finale.
+[internet]
+Quelle institution héberge le travail de Tim Berners-Lee qui mène au World Wide Web ?|Le CERN|La NASA|Le MIT|L’ESA|Berners-Lee propose le Web au CERN en 1989 pour faciliter le partage de documents.
+Que transporte typiquement le protocole HTTP ?|Des échanges entre client et serveur web|Des noms de domaine convertis en IP|Des routes entre systèmes autonomes|Des appels téléphoniques bruts|HTTP permet par exemple à un navigateur de demander une page à un serveur.
+Que désigne HTML ?|Un langage de balisage pour les pages web|Un protocole de transfert de mails|Un système de noms de domaine|Un moteur de base de données|HTML décrit la structure d’un document : titres, paragraphes, liens et autres éléments.
+Quel projet est lancé par Linus Torvalds en 1991 ?|Le noyau Linux|Le navigateur Firefox|Le langage Python|Le serveur Apache|Torvalds publie une première version du noyau Linux en 1991.
+Qui crée le langage Python ?|Guido van Rossum|Dennis Ritchie|James Gosling|Tim Berners-Lee|Guido van Rossum publie une première version de Python en 1991.
+Quel système associe couramment un nom de domaine à une adresse IP ?|Le DNS|Le DHCP|Le FTP|Le SMTP|Le DNS peut entre autres fournir des enregistrements A et AAAA pour des adresses IPv4 et IPv6.
+En informatique, combien de bits contient un octet ?|Huit|Quatre|Seize|Trente-deux|Un octet est un groupe de huit bits. Un bit représente une valeur parmi 0 et 1.
+Quelle technologie est associée aux liens qui unissent les articles d’un wiki ?|L’hypertexte|Le Bluetooth|La reconnaissance faciale|Le GPS|L’hypertexte relie des documents ou des passages entre eux par des liens.
+Que signifie « .fr » à la fin d’un nom de domaine ?|Le domaine national de la France|Le nom du serveur|La langue du site à coup sûr|Une garantie que le site est public|Le suffixe .fr est associé à la France. Il ne garantit pas la langue d’un contenu ni l’identité du gestionnaire.
+[pop]
+Dans « One Piece », quel est le rêve de Luffy ?|Devenir le roi des pirates|Devenir le roi des marines|Être le meilleur escrimeur|Retrouver les sept Dragon Balls|Luffy cherche le trésor One Piece pour devenir le roi des pirates.
+Dans « Minecraft », quel monstre explose à proximité ?|Le Creeper|L’Enderman|Le squelette|Le golem de fer|Le Creeper s’approche du joueur avant d’exploser. Le squelette, lui, tire des flèches.
+De quelle série de jeux Link est-il le héros ?|The Legend of Zelda|Metroid|Kirby|Donkey Kong|Link est le héros jouable dans beaucoup d’épisodes ; Zelda est généralement la princesse.
+Quel animal a inspiré la silhouette de Sonic ?|Un hérisson|Un écureuil|Un renard|Un loup|Sonic est un hérisson bleu ; Tails est le renard à deux queues.
+Combien de pièces faut-il aligner au Puissance 4 pour gagner ?|Quatre|Trois|Cinq|Six|Quatre pions de même couleur doivent s’aligner horizontalement, verticalement ou en diagonale.
+Dans « Pokémon », quelle est l’évolution de Pikachu dans les premiers jeux principaux ?|Raichu|Pichu|Elekid|Voltali|Pikachu évolue en Raichu avec une Pierre Foudre ; Pichu est sa préévolution introduite plus tard.
+Quel éditeur est à l’origine de la console PlayStation ?|Sony|Sega|Nintendo|Microsoft|Sony lance la première PlayStation au Japon en 1994.
+Quel est le but de Pac-Man dans un niveau classique ?|Manger toutes les pastilles|Éliminer définitivement les fantômes|Sortir du labyrinthe|Ramener les fruits au centre|Le joueur vide le labyrinthe de ses pastilles. Les super-pastilles permettent temporairement de manger les fantômes.
+Quel est le nom du monde sombre parallèle dans « Minecraft » accessible par un portail d’obsidienne ?|Le Nether|L’End|L’Overworld|Le Deep Dark|Le portail du Nether se construit avec de l’obsidienne. L’End utilise un autre système.
+[arts]
+Qui peint « La Nuit étoilée » de 1889 ?|Vincent van Gogh|Claude Monet|Paul Cézanne|Henri Matisse|Van Gogh peint cette toile à Saint-Rémy-de-Provence. Elle est conservée au MoMA.
+Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Jules Verne|Marcel Pagnol|Albert Camus|Saint-Exupéry écrit et illustre le conte publié d’abord à New York en 1943.
+Quel musée expose « La Joconde » ?|Le Louvre|Le musée d’Orsay|Le Prado|La National Gallery de Londres|Le tableau de Léonard de Vinci fait partie des collections du Louvre.
+Qui est l’auteur des « Misérables » ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas|Le roman publié en 1862 suit notamment Jean Valjean et Cosette.
+À qui doit-on la fresque de la voûte de la chapelle Sixtine ?|Michel-Ange|Raphaël|Le Caravage|Léonard de Vinci|Michel-Ange peint la voûte au début du XVIe siècle. Il peindra plus tard le Jugement dernier sur le mur de l’autel.
+Qui met en scène Cyrano et Roxane dans « Cyrano de Bergerac » ?|Edmond Rostand|Molière|Jean Racine|Pierre Corneille|La pièce d’Edmond Rostand est créée en 1897.
+Qui a écrit « L’Étranger » ?|Albert Camus|Jean-Paul Sartre|André Malraux|Marguerite Duras|Le roman d’Albert Camus, publié en 1942, a pour personnage principal Meursault.
+Quel personnage littéraire poursuit la baleine blanche Moby Dick ?|Le capitaine Achab|Le capitaine Nemo|Le capitaine Crochet|Le capitaine Haddock|Dans le roman d’Herman Melville, le capitaine Achab est obsédé par la baleine qui l’a mutilé.
+Qui a imaginé le personnage de Tintin ?|Hergé|Franquin|Goscinny|Uderzo|Hergé, de son vrai nom Georges Remi, crée Tintin en 1929.
+[nature]
+À quel groupe de mammifères appartiennent les baleines et les dauphins ?|Les cétacés|Les pinnipèdes|Les poissons cartilagineux|Les mollusques|Les baleines et les dauphins sont des mammifères cétacés qui remontent respirer à la surface.
+De quel arbre provient le gland ?|Du chêne|Du bouleau|Du hêtre|Du pin|Le gland est le fruit du chêne. Le fruit du hêtre se nomme la faîne.
+Le manchot empereur vit principalement dans quelle région ?|L’Antarctique|L’Arctique|La Méditerranée|L’Atlantique Nord|Cette espèce niche et se reproduit dans l’Antarctique.
+Quelle partie d’une fleur se développe généralement en fruit après fécondation ?|L’ovaire|Le pétale|L’anthère|Le sépale|L’ovaire contient les ovules et mûrit en fruit chez les plantes à fleurs, avec parfois la participation d’autres parties.
+Que mangent surtout les pandas géants ?|Du bambou|Des poissons|Des glands|Des herbes marines|Le bambou représente la grande majorité de l’alimentation du panda géant.
+Combien de pattes a une araignée adulte lorsqu’elles sont toutes présentes ?|Huit|Six|Dix|Douze|Les araignées sont des arachnides à quatre paires de pattes ; les insectes en ont trois.
+Quel arbre produit la châtaigne comestible ?|Le châtaignier|Le marronnier d’Inde|Le noyer|Le peuplier|Le châtaignier donne les châtaignes. Le marron d’Inde n’est pas comestible.
+[vie]
+Quel ingrédient caractérise le houmous traditionnel ?|Le pois chiche|La lentille corail|Le haricot blanc|Le petit pois|Le houmous classique est une purée de pois chiches avec notamment du tahini.
+Au Scrabble francophone classique, quelle lettre vaut 10 points ?|Z|J|F|X|Z vaut 10 points, tandis que J et X valent 8 et F en vaut 4.
+Quel est le nombre de signes du zodiaque occidental traditionnel ?|Douze|Dix|Huit|Quatorze|Le zodiaque astrologique occidental divise son cycle en douze signes ; les constellations astronomiques ne suivent pas le même découpage.
+Quel ingrédient ne fait pas partie de la base d’une mayonnaise classique ?|De la farine|De l’huile|Du jaune d’œuf|Du vinaigre|Une mayonnaise est une émulsion d’huile et de jaune d’œuf acidifiée au vinaigre ou au citron, sans farine.
+Quelle institution française remet le prix Goncourt ?|L’Académie Goncourt|L’Académie française|La Bibliothèque nationale de France|Le Centre national du livre|Le prix est décerné par l’Académie Goncourt, distincte de l’Académie française.
