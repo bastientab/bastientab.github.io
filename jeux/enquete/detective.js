@@ -1,6 +1,6 @@
 import {dossiers} from './dossiers.js';
 import {renderScene} from './scenes.js';
-import {normalizeRewards,earnCaseReward,earnFieldReward,hasUpgrade,renderCabinet,openAction,fieldPlans} from './campaign-extra.js';
+import {normalizeRewards,earnCaseReward,earnFieldReward,hasUpgrade,renderCabinet,fieldLauncher,fieldPlans} from './campaign-extra.js';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const KEY='bastien-jeux-dormants-v1';
@@ -117,10 +117,14 @@ function fieldMenu(){
  const previous=state.field[spec.id];
  panel('ANNEXE FACULTATIVE',spec.title,`<p>${esc(spec.brief)}</p>${previous?`<p class="note"><b>Observation conservée au carnet.</b> ${esc(spec.confirmation)}</p>`:''}<div class="rowbuttons">${choice('field-start',previous?'Rejouer la mission':'Commencer la mission','class="accent"')}${choice('field-back','Revenir à l’affaire')}</div>`);
  $('field-back').onclick=()=>dlg.close();
- $('field-start').onclick=()=>{
-  dlg.close();stopMovement();let complete=false;
+ $('field-start').onclick=async()=>{
+  const start=$('field-start');start.disabled=true;
+  let complete=false;
   try{
-   fieldHandle=openAction({id:spec.id,sceneOverride:{title:spec.title,...spec.scene},onComplete(result){
+   const launch=await fieldLauncher(spec);
+   if(!dlg.open||$('field-start')!==start||state.chapter!==index)return;
+   dlg.close();stopMovement();
+   fieldHandle=launch({id:spec.id,sceneOverride:{title:spec.title,...spec.scene},onComplete(result){
     if(!result)return;complete=true;
     if(state.field[spec.id])return;
     state.field[spec.id]={assisted:!!result.assisted,title:String(result.evidence?.title||spec.title).slice(0,120),details:String(result.evidence?.alternate||result.evidence?.details||'').slice(0,420)};
@@ -277,9 +281,17 @@ function archive(){
   }).join('');
   return `<details class="entry season" ${open?'open':''}><summary>${esc(reached?p.title:p.title.split(' · ')[0]+' · Partie à ouvrir')} <span>${completed}/${chapters.length}</span></summary>${presentation}</details>`;
  }).join('');
- panel('CABINET LENOIR','Les dossiers',`<p class="note">Retourne dans une ancienne affaire sans perdre ta progression.</p>${entries}<div class="archive">${choice('cloud-progress','Reprendre depuis le compte')}</div>`);
+ panel('CABINET LENOIR','Les dossiers',`<p class="note">Retourne dans une ancienne affaire sans perdre ta progression.</p>${entries}<div class="archive">${choice('all-field','Missions de terrain disponibles')}${choice('cloud-progress','Reprendre depuis le compte')}</div>`);
  $('cloud-progress').onclick=accountSave;
+ const all=$('all-field');if(all)all.onclick=fieldArchive;
  dossiers.forEach((d,i)=>{const btn=$('case-'+i);if(btn)btn.onclick=()=>chapter(i);});
+}
+function fieldArchive(){
+ const reached=Object.entries(fieldPlans).filter(([index])=>available(Number(index)));
+ const list=reached.map(([index,spec])=>`<div class="archive"><span class="eyebrow">DOSSIER ${seq(Number(index))} · ${state.field[spec.id]?'OBSERVATION AU CARNET':'FACULTATIF'}</span>${choice('field-case-'+index,spec.title)}</div>`).join('');
+ panel('BUREAU DES AFFAIRES','Missions de terrain',`<p class="note">Les activités s’ouvrent au fil des dossiers. Tu peux reprendre les anciennes missions sans gagner deux fois les mêmes crédits. Elles donnent des observations au carnet, et aucune n’est nécessaire pour continuer.</p>${list||'<p class="note">Aucune mission disponible au premier dossier.</p>'}<div class="archive">${choice('back-to-dossiers','Tous les dossiers')}</div>`);
+ $('back-to-dossiers').onclick=archive;
+ for(const [key] of reached)$('field-case-'+key).onclick=()=>{const index=Number(key);const seen=state.seen.includes(index);chapter(index);if(seen)fieldMenu();};
 }
 function threadBoard(){
  const traces=[];

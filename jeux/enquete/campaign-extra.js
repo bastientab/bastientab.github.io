@@ -1,8 +1,15 @@
 import {normalizeRewards,earnCaseReward,earnFieldReward,hasUpgrade,renderCabinet} from './cabinet.js';
 import {openAction} from './action.js';
+import {newFields} from './campaign-field.js';
 export {normalizeRewards,earnCaseReward,earnFieldReward,hasUpgrade,renderCabinet,openAction};
 
-export const fieldPlans={
+export async function fieldLauncher(spec){
+ if(spec.kind==='aim'){const {openAimAction}=await import('./action-tir.js');return options=>openAimAction(options);}
+ if(spec.kind==='puzzle'){const {openPuzzle}=await import('./action-pistes.js');return options=>openPuzzle(document.body, options.id, options.onComplete, options.onClose, options.sceneOverride);}
+ return options=>openAction(options);
+}
+
+export const fieldPlans={...newFields,
  15:{id:'filature',title:'Vérification en mouvement',target:'b16_adele',
  brief:'Retrouve sur le terrain la trace qui mène à l’entretien. Tu peux aussi exploiter le boîtier de la photographe, sans quitter l’enquête principale.',
  confirmation:'Ta vérification de terrain a donné à Adèle un point de départ pour son récit. Le décalage d’horloge reste à établir avec les pièces, pas avec ta seule observation.',
